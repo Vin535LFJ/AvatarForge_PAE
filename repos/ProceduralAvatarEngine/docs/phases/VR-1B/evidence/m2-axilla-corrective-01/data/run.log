@@ -1,0 +1,30 @@
+[load] body=13380 measL=110 measR=110
+[t90 amp0mm] axEdgeMax=12.75 P99=9.02 flipRate=0.125 expEdge=12.75 selfInt=126 maskOuter=0.00mm
+[t90 amp5mm] axEdgeMax=12.75 P99=9.02 flipRate=0.125 expEdge=12.75 selfInt=126 maskOuter=1.07mm
+[t90 amp10mm] axEdgeMax=12.76 P99=9.02 flipRate=0.125 expEdge=12.76 selfInt=126 maskOuter=2.15mm
+[t90 amp15mm] axEdgeMax=12.76 P99=9.03 flipRate=0.125 expEdge=12.76 selfInt=126 maskOuter=3.22mm
+[t90 amp20mm] axEdgeMax=12.77 P99=9.03 flipRate=0.125 expEdge=12.77 selfInt=130 maskOuter=4.30mm
+[t90 amp25mm] axEdgeMax=12.77 P99=9.03 flipRate=0.125 expEdge=12.77 selfInt=130 maskOuter=5.37mm
+[t90 amp30mm] axEdgeMax=12.78 P99=9.03 flipRate=0.125 expEdge=12.78 selfInt=130 maskOuter=6.45mm
+[t120 amp0mm] axEdgeMax=15.26 P99=10.72 flipRate=0.167 expEdge=15.26 selfInt=268 maskOuter=0.00mm
+[t120 amp5mm] axEdgeMax=15.27 P99=10.73 flipRate=0.174 expEdge=15.27 selfInt=272 maskOuter=2.58mm
+[t120 amp10mm] axEdgeMax=15.28 P99=10.73 flipRate=0.174 expEdge=15.28 selfInt=274 maskOuter=5.16mm
+[t120 amp15mm] axEdgeMax=15.29 P99=10.74 flipRate=0.174 expEdge=15.29 selfInt=274 maskOuter=7.74mm
+[t120 amp20mm] axEdgeMax=15.30 P99=10.75 flipRate=0.167 expEdge=15.30 selfInt=274 maskOuter=10.32mm
+[t120 amp25mm] axEdgeMax=15.31 P99=10.75 flipRate=0.167 expEdge=15.31 selfInt=270 maskOuter=12.90mm
+[t120 amp30mm] axEdgeMax=15.32 P99=10.76 flipRate=0.167 expEdge=15.32 selfInt=270 maskOuter=15.48mm
+[t150 amp0mm] axEdgeMax=16.74 P99=11.70 flipRate=0.208 expEdge=16.74 selfInt=248 maskOuter=0.00mm
+[t150 amp5mm] axEdgeMax=16.75 P99=11.70 flipRate=0.215 expEdge=16.75 selfInt=256 maskOuter=2.73mm
+[t150 amp10mm] axEdgeMax=16.75 P99=11.71 flipRate=0.222 expEdge=16.75 selfInt=254 maskOuter=5.46mm
+[t150 amp15mm] axEdgeMax=16.76 P99=11.71 flipRate=0.215 expEdge=16.76 selfInt=250 maskOuter=8.19mm
+[t150 amp20mm] axEdgeMax=16.77 P99=11.72 flipRate=0.215 expEdge=16.77 selfInt=250 maskOuter=10.92mm
+[t150 amp25mm] axEdgeMax=16.78 P99=11.72 flipRate=0.215 expEdge=16.78 selfInt=250 maskOuter=13.65mm
+[t150 amp30mm] axEdgeMax=16.79 P99=11.73 flipRate=0.222 expEdge=16.79 selfInt=250 maskOuter=16.38mm
+[t180 amp0mm] axEdgeMax=17.07 P99=11.88 flipRate=0.222 expEdge=17.07 selfInt=1128 maskOuter=0.00mm
+[t180 amp5mm] axEdgeMax=17.08 P99=11.88 flipRate=0.222 expEdge=17.08 selfInt=1122 maskOuter=2.73mm
+[t180 amp10mm] axEdgeMax=17.09 P99=11.88 flipRate=0.229 expEdge=17.09 selfInt=1122 maskOuter=5.46mm
+[t180 amp15mm] axEdgeMax=17.09 P99=11.89 flipRate=0.229 expEdge=17.09 selfInt=1122 maskOuter=8.19mm
+[t180 amp20mm] axEdgeMax=17.10 P99=11.89 flipRate=0.236 expEdge=17.10 selfInt=1130 maskOuter=10.92mm
+[t180 amp25mm] axEdgeMax=17.10 P99=11.89 flipRate=0.236 expEdge=17.10 selfInt=1126 maskOuter=13.65mm
+[t180 amp30mm] axEdgeMax=17.11 P99=11.90 flipRate=0.243 expEdge=17.11 selfInt=1122 maskOuter=16.38mm
+[done] axilla corrective prototype complete

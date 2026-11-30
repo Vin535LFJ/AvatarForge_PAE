@@ -1,0 +1,4 @@
+﻿== VERIFY STAGED BYTES (check-attr aware) ==
+  staged=1  byte-mismatches=0
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\verify-staged.txt
+stage 'verify-staged' PASS.

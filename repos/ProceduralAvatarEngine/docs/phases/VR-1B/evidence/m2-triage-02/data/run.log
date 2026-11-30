@@ -1,0 +1,24 @@
+[load] body=13380 rig=92 regions=14 unbound=0 crossSideMass=0.0000
+[pose] bind                     flips=0 selfInt=0 vol=1.000
+[pose] neutral_standing         flips=0 selfInt=0 vol=1.000
+[pose] shoulder_forward_flexion flips=32 selfInt=46 vol=0.997
+[pose] shoulder_abduction_30    flips=8 selfInt=0 vol=1.001
+[pose] shoulder_abduction_60    flips=24 selfInt=22 vol=1.000
+[pose] shoulder_abduction_90    flips=62 selfInt=126 vol=0.999
+[pose] elbow_0                  flips=0 selfInt=0 vol=1.000
+[pose] elbow_45                 flips=0 selfInt=0 vol=1.000
+[pose] elbow_90                 flips=26 selfInt=0 vol=0.997
+[pose] elbow_120                flips=1492 selfInt=0 vol=0.995
+[pose] hip_flexion              flips=29 selfInt=103 vol=0.978
+[pose] hip_abduction            flips=13 selfInt=1 vol=1.011
+[pose] knee_45                  flips=0 selfInt=0 vol=0.999
+[pose] knee_90                  flips=30 selfInt=0 vol=0.990
+[pose] wrist_flexion            flips=20 selfInt=32 vol=1.000
+[pose] wrist_extension          flips=16 selfInt=8 vol=1.000
+[pose] finger_curl              flips=70 selfInt=318 vol=0.999
+[pose] fist                     flips=926 selfInt=1088 vol=0.999
+[pose] arms_raised              flips=3124 selfInt=248 vol=0.995
+[pose] one_arm_raised           flips=1562 selfInt=124 vol=0.998
+[pose] basic_squat              flips=1487 selfInt=184 vol=0.960
+[pose] asymmetric               flips=56 selfInt=101 vol=0.990
+[done] M2 triage complete

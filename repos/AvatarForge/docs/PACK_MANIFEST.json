@@ -1,0 +1,25 @@
+{
+  "pack": "AvatarForge x PAE Integrated Execution Pack",
+  "version": "1.0",
+  "date": "2026-11-30",
+  "pae_review_ref": "ad9dcd9d5e18ea177dd5fee24f296cdbab065df2",
+  "files": [
+    "README.md",
+    "docs/pae-avatarforge-unified/00_统一产品定位与架构.md",
+    "docs/pae-avatarforge-unified/01_PAE最新代码复核与事实边界.md",
+    "docs/pae-avatarforge-unified/02_统一资产数据与运行时架构.md",
+    "docs/pae-avatarforge-unified/03_阶段路线图与验收门.md",
+    "docs/pae-avatarforge-unified/04_图片参考与代码证据链接.md",
+    "docs/pae-avatarforge-unified/05_资产许可证与来源治理.md",
+    "docs/pae-avatarforge-unified/06_本地AI提示词使用指南.md",
+    "docs/pae-avatarforge-unified/README_先看这里.md",
+    "docs/pae-avatarforge-unified/prompts/00_跨仓库联合只读审计.md",
+    "docs/pae-avatarforge-unified/prompts/01_新人脸接入PAE的Android端到端Spike.md",
+    "docs/pae-avatarforge-unified/prompts/02_CharacterSpec与离线AssetCompiler.md",
+    "docs/pae-avatarforge-unified/prompts/03_RigV2权重与动作质量.md",
+    "docs/pae-avatarforge-unified/prompts/04_写实数字人视觉垂直切片.md",
+    "docs/pae-avatarforge-unified/prompts/05_原创可爱风格化角色.md",
+    "docs/pae-avatarforge-unified/prompts/06_图片转3D与AI模型评估.md",
+    "docs/pae-avatarforge-unified/prompts/07_独立代码审查与复盘.md"
+  ]
+}

@@ -1,0 +1,10 @@
+pose,axillaFlips,axillaFaces,flipRate,edgeP99,edgeMax,areaRatio,selfIntPairs,worstEdgeBlend,worstEdgeRigid,va,vb,vaDom,vbDom
+shoulder_forward_flexion,13,144,0.0903,4.9087,6.0681,1.1196,46,6.0681,8.9315,8315,8336,upper_arm.L,spine.02
+abduction_30,4,144,0.0278,3.9407,5.3442,1.0305,0,5.3442,7.3145,8315,8336,upper_arm.L,spine.02
+abduction_60,10,144,0.0694,6.7028,9.3627,1.1061,22,9.3627,13.1682,8315,8336,upper_arm.L,spine.02
+abduction_90,18,144,0.1250,9.0176,12.7460,1.1855,126,12.7460,18.1265,8315,8336,upper_arm.L,spine.02
+abduction_120,24,144,0.1667,10.7214,15.2618,1.2514,268,15.2618,21.8501,8315,8336,upper_arm.L,spine.02
+abduction_150,30,144,0.2083,11.6966,16.7381,1.2917,248,16.7381,24.0852,8315,8336,upper_arm.L,spine.02
+abduction_180,32,144,0.2222,11.8762,17.0742,1.3066,1128,17.0742,24.6791,8315,8336,upper_arm.L,spine.02
+arms_raised,30,144,0.2083,11.6966,16.7381,1.2917,248,16.7381,24.0852,8315,8336,upper_arm.L,spine.02
+one_arm_raised,30,144,0.2083,11.6966,16.7381,1.2917,124,16.7381,24.0852,8315,8336,upper_arm.L,spine.02

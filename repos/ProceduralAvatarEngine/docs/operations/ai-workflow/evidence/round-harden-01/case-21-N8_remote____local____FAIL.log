@@ -1,0 +1,7 @@
+﻿== VERIFY REMOTE (ls-remote, fail-closed) ==
+  remote poc-sm/shape-model-v2 : 
+  local HEAD            : bfb66470469792e437ce04fbb3b0b8a561828fd4
+  ahead/behind          : fatal: ambiguous argument 'origin/poc-sm/shape-model-v2...HEAD': unknown revision or path not in the working tree. Use '--' to separate paths from revisions, like this: 'git <command> [<revision>...] -- [<file>...]'
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\verify-remote.txt
+ROUND ERROR: FAIL: remote SHA != local HEAD (not synchronized)
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\error.txt

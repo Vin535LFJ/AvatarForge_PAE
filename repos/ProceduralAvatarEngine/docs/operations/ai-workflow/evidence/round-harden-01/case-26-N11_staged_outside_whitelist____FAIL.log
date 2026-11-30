@@ -1,0 +1,3 @@
+﻿== COMMIT ==
+ROUND ERROR: FAIL: staged path 'tools/human-template-poc/host/src/dummy.cpp' outside -AllowedPaths whitelist
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\error.txt

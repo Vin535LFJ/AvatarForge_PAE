@@ -1,0 +1,8 @@
+﻿== TEST REGRESSION (fail-closed) ==
+  wp3: exit=0  == stub pae_wp3_tests exit=0 ==
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\tests-wp3.log
+  wp4: exit=1  == stub pae_wp4_tests exit=1 ==
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\tests-wp4.log
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\tests-summary.txt
+ROUND ERROR: FAIL: test suite 'wp4' exit=1
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\error.txt

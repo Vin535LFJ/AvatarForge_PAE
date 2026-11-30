@@ -1,0 +1,22 @@
+{
+  "benchmarkId": "REALISTIC_HUMAN_01",
+  "displayName": "Realistic Human 01",
+  "styleFamily": "realistic",
+  "characterBrief": {
+    "presentation": "adult East Asian man",
+    "apparentAge": 30,
+    "bodyType": "natural average build",
+    "hair": "short black hair",
+    "clothing": "modern casual charcoal T-shirt, blue jeans, neutral sneakers",
+    "expression": "calm neutral",
+    "identityConsistency": "same identity across all views"
+  },
+  "requiredViews": [
+    "front_full", "three_quarter_full", "side_full", "back_full",
+    "face_front", "face_three_quarter", "eyes_closeup", "hair_closeup"
+  ],
+  "requiredMaterialViews": ["clay", "basecolor", "normal", "roughness", "final_lighting"],
+  "requiredMotionTests": ["blink", "smile", "jaw_open", "head_turn", "arm_raise", "walk"],
+  "referenceImage": "../reference-images/realistic_male_01_turnaround_reference.png",
+  "notes": "2D visual guide only; not a 3D source asset or anatomical ground truth."
+}

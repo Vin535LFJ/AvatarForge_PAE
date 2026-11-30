@@ -1,0 +1,6 @@
+﻿== BOUNDARY (production zero-diff + paht invariance, fail-closed) ==
+  PRODUCTION PATH CHANGED:
+    staged: app/foo.cpp
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\boundary.txt
+ROUND ERROR: FAIL: 1 production-path change(s); -AllowProductionChange not set
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\error.txt

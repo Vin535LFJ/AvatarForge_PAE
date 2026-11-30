@@ -1,0 +1,5 @@
+﻿== BUILD ==
+  build exit=1  warnings=0  errors=0  maxWarnings=0
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\build.log
+ROUND ERROR: FAIL: build failed (1)
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\error.txt

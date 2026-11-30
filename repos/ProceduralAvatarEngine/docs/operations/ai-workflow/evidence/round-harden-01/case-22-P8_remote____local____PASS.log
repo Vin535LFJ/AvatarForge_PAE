@@ -1,0 +1,7 @@
+﻿== VERIFY REMOTE (ls-remote, fail-closed) ==
+  remote poc-sm/shape-model-v2 : bfb66470469792e437ce04fbb3b0b8a561828fd4
+  local HEAD            : bfb66470469792e437ce04fbb3b0b8a561828fd4
+  ahead/behind          : 0	0
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\verify-remote.txt
+  MATCH: remote == local
+stage 'verify-remote' PASS.

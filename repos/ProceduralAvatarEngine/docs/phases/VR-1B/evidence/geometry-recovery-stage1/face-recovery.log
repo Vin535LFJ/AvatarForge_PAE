@@ -1,0 +1,6 @@
+[load] full verts=19158 body verts=13380 body quads=13378
+[targets] universal-male-young-averagemuscle-averageweight sha=4ba5396ddabd moved=0 max=0.0000m mean=0.0000m
+[targets] asian-male-young sha=ed2e8c191cb6 moved=19150 max=0.1141m mean=0.0473m
+[eyes] proxy verts=1064 faces=1020  L center=(0.0294,0.7019,0.1235) r=12.1mm  R center=(-0.0294,0.7019,0.1235) r=12.1mm
+[render] images written to C:\Users\Giant\AppData\Local\Temp\qwenwork\pae-face-recovery/images (failed=0)
+[export] east-asian-male-01-body-eyes.obj written (20222 verts, 14398 faces)

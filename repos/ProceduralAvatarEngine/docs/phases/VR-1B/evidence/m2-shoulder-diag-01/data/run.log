@@ -1,0 +1,11 @@
+[load] body=13380 rig=92 axilla.L verts=110
+[pose] shoulder_forward_flexion axFlips=13 edgeMax=6.07 worstBlend=6.07 worstRigid=8.93 selfInt=46
+[pose] abduction_30             axFlips=4 edgeMax=5.34 worstBlend=5.34 worstRigid=7.31 selfInt=0
+[pose] abduction_60             axFlips=10 edgeMax=9.36 worstBlend=9.36 worstRigid=13.17 selfInt=22
+[pose] abduction_90             axFlips=18 edgeMax=12.75 worstBlend=12.75 worstRigid=18.13 selfInt=126
+[pose] abduction_120            axFlips=24 edgeMax=15.26 worstBlend=15.26 worstRigid=21.85 selfInt=268
+[pose] abduction_150            axFlips=30 edgeMax=16.74 worstBlend=16.74 worstRigid=24.09 selfInt=248
+[pose] abduction_180            axFlips=32 edgeMax=17.07 worstBlend=17.07 worstRigid=24.68 selfInt=1128
+[pose] arms_raised              axFlips=30 edgeMax=16.74 worstBlend=16.74 worstRigid=24.09 selfInt=248
+[pose] one_arm_raised           axFlips=30 edgeMax=16.74 worstBlend=16.74 worstRigid=24.09 selfInt=124
+[done] shoulder abduction diagnosis complete

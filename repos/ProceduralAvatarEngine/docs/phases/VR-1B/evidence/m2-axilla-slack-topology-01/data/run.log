@@ -1,0 +1,17 @@
+[load] orig=13380 sub=53514 subFaces=53512 measSubL=436
+[t90 subdiv-only 0mm] edgeMax=24.53 P99=9.08 flipRate=0.098 selfInt=422
+[t90 subdiv+slack 2mm] edgeMax=21.87 P99=9.08 flipRate=0.098 selfInt=434
+[t90 subdiv+slack 5mm] edgeMax=18.70 P99=9.08 flipRate=0.098 selfInt=450
+[t90 subdiv+slack 8mm] edgeMax=16.22 P99=9.08 flipRate=0.098 selfInt=450
+[t90 subdiv+slack 12mm] edgeMax=13.69 P99=8.84 flipRate=0.098 selfInt=458
+[t120 subdiv-only 0mm] edgeMax=29.70 P99=11.10 flipRate=0.144 selfInt=554
+[t120 subdiv+slack 2mm] edgeMax=26.43 P99=11.10 flipRate=0.144 selfInt=554
+[t120 subdiv+slack 5mm] edgeMax=22.54 P99=11.10 flipRate=0.144 selfInt=556
+[t120 subdiv+slack 8mm] edgeMax=19.51 P99=11.08 flipRate=0.144 selfInt=552
+[t120 subdiv+slack 12mm] edgeMax=16.40 P99=11.08 flipRate=0.144 selfInt=554
+[t150 subdiv-only 0mm] edgeMax=32.84 P99=12.43 flipRate=0.180 selfInt=518
+[t150 subdiv+slack 2mm] edgeMax=29.19 P99=12.43 flipRate=0.182 selfInt=530
+[t150 subdiv+slack 5mm] edgeMax=24.85 P99=12.42 flipRate=0.182 selfInt=526
+[t150 subdiv+slack 8mm] edgeMax=21.47 P99=12.22 flipRate=0.182 selfInt=534
+[t150 subdiv+slack 12mm] edgeMax=18.00 P99=12.22 flipRate=0.182 selfInt=528
+[done] H4 axilla slack topology complete

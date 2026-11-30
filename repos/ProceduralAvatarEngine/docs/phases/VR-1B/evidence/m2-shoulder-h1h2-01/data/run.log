@@ -1,0 +1,22 @@
+[axes] clavicle.L axis=2 sign=1 shoulder.L axis=2 sign=1
+[t90] before             ua=90 edgeMax=12.75 selfInt=126 wristY=0.787
+[t90] H1_clav10_scap20   ua=63 edgeMax=19.58 selfInt=32 wristY=0.779
+[t90] H1_scap30          ua=63 edgeMax=18.59 selfInt=32 wristY=0.748
+[t90] H1_scap50          ua=45 edgeMax=22.09 selfInt=8 wristY=0.716
+[t90] H2_limit120        ua=90 edgeMax=12.75 selfInt=126 wristY=0.787
+[t120] before             ua=120 edgeMax=15.26 selfInt=268 wristY=0.891
+[t120] H1_clav10_scap20   ua=84 edgeMax=25.17 selfInt=87 wristY=0.887
+[t120] H1_scap30          ua=84 edgeMax=23.36 selfInt=88 wristY=0.847
+[t120] H1_scap50          ua=60 edgeMax=27.95 selfInt=40 wristY=0.801
+[t120] H2_limit120        ua=120 edgeMax=15.26 selfInt=268 wristY=0.891
+[t150] before             ua=150 edgeMax=16.74 selfInt=248 wristY=0.897
+[t150] H1_clav10_scap20   ua=105 edgeMax=29.80 selfInt=218 wristY=0.904
+[t150] H1_scap30          ua=105 edgeMax=27.00 selfInt=212 wristY=0.858
+[t150] H1_scap50          ua=75 edgeMax=32.63 selfInt=66 wristY=0.801
+[t150] H2_limit120        ua=120 edgeMax=23.71 selfInt=356 wristY=0.879
+[t180] before             ua=180 edgeMax=17.07 selfInt=1128 wristY=0.802
+[t180] H1_clav10_scap20   ua=126 edgeMax=33.19 selfInt=1196 wristY=0.828
+[t180] H1_scap30          ua=126 edgeMax=29.34 selfInt=1110 wristY=0.782
+[t180] H1_scap50          ua=90 edgeMax=35.89 selfInt=709 wristY=0.717
+[t180] H2_limit120        ua=120 edgeMax=30.58 selfInt=1014 wristY=0.774
+[done] H1/H2 verification complete

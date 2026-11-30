@@ -1,0 +1,17 @@
+# AvatarForge_PAE monorepo root ignores
+# 子项目各自的 .gitignore（repos/AvatarForge/.gitignore、repos/ProceduralAvatarEngine/.gitignore）
+# 继续在其目录内生效，此处只放根级规则。
+
+# 本地备份与迁移产物（bundle / zip / 归档 / 日志），不入库
+/backups/
+
+# AI 工具本地缓存与记忆，不入库（任意层级：根目录与 repos/* 下都有）
+.qoder-input-files/
+.workbuddy-ai/
+.zcode/
+
+# IDE / OS
+/.vscode/
+/.idea/
+Thumbs.db
+.DS_Store

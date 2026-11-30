@@ -1,0 +1,7 @@
+﻿== VERIFY REMOTE (ls-remote, fail-closed) ==
+  remote poc-sm/shape-model-v2 : e0639b6cfa0c1d69e581cb223d6eb5edbbdfd4e1
+  local HEAD            : bfb66470469792e437ce04fbb3b0b8a561828fd4
+  ahead/behind          : 0	0
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\verify-remote.txt
+ROUND ERROR: FAIL: remote SHA != local HEAD (not synchronized)
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\error.txt

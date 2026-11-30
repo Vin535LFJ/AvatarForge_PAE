@@ -1,0 +1,4 @@
+﻿== BUILD ==
+  build exit=0  warnings=2  errors=0  maxWarnings=5
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\build.log
+stage 'build' PASS.

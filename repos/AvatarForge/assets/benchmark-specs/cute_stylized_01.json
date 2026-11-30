@@ -1,0 +1,20 @@
+{
+  "benchmarkId": "CUTE_STYLIZED_01",
+  "displayName": "Cute Stylized Character 01",
+  "styleFamily": "cute_stylized",
+  "characterBrief": {
+    "design": "original, friendly, cute animated-feature-inspired character",
+    "proportions": "stylized and slightly exaggerated but anatomically coherent",
+    "face": "soft silhouette, expressive eyes, clear eyelids and mouth forms",
+    "hair": "sculpted clumps with readable large-medium-small shapes",
+    "clothing": "original, colorful, layered, coherent silhouette",
+    "lighting": "soft cinematic key, gentle fill, controlled rim light",
+    "ipPolicy": "do not copy identifiable copyrighted film characters, costumes, logos or signature designs"
+  },
+  "requiredViews": [
+    "front_full", "three_quarter_full", "side_full", "back_full",
+    "face_front", "face_three_quarter", "eyes_closeup", "hair_closeup"
+  ],
+  "requiredMotionTests": ["blink", "smile", "jaw_open", "head_turn", "arm_raise", "walk"],
+  "notes": "Create an original character design before treating external images as production assets."
+}

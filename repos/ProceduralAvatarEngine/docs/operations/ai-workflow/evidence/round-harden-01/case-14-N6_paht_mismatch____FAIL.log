@@ -1,0 +1,7 @@
+﻿== BOUNDARY (production zero-diff + paht invariance, fail-closed) ==
+  production paths: zero diff (staged+unstaged+untracked)
+  paht current : a632d5cb6f8646e2af98f495ae2cf745bbf550364c9249296c272b1d62ccd4c6
+  paht expected: deadbeef
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\boundary.txt
+ROUND ERROR: FAIL: paht hash changed (current != expected)
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\error.txt

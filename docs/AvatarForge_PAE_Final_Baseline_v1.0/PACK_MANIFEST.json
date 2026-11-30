@@ -1,0 +1,127 @@
+{
+  "package": "AvatarForge_PAE_Final_Baseline_v1.0",
+  "version": "1.0",
+  "created": "2026-11-30",
+  "status": "proposed_for_owner_approval_then_freeze",
+  "pae_reference": {
+    "branch": "poc-sm/shape-model-v2",
+    "commit": "ad9dcd9d5e18ea177dd5fee24f296cdbab065df2"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4926,
+      "sha256": "09874d7b237ef58e0bf9bce7581491159998f3d8d894b08d5aa13a0cd952cda8"
+    },
+    {
+      "path": "docs/00_最终路线冻结决议.md",
+      "bytes": 6483,
+      "sha256": "066d9d849394bdd21dbbeb5f9a2998a07b856164bc14c82fc6add6348f7ff828"
+    },
+    {
+      "path": "docs/01_产品目标与双仓库职责.md",
+      "bytes": 4714,
+      "sha256": "9f7a056eaa83cdc169f7358f73a22da19aac2acc2117da6af7f62e8c8f1c2013"
+    },
+    {
+      "path": "docs/02_统一系统架构与数据流.md",
+      "bytes": 6340,
+      "sha256": "9fc55e9529c09cc2dd88145e0696f414730a9c494529a22d1c0be85a6cd62de5"
+    },
+    {
+      "path": "docs/03_核心数据契约.md",
+      "bytes": 4996,
+      "sha256": "3c378ed9969fe4a25e2d92c7960aadfcc355bcad854042c5a2feb4b498b6c8dc"
+    },
+    {
+      "path": "docs/04_资产来源许可证与AI治理.md",
+      "bytes": 4175,
+      "sha256": "8290bfea9ead012d22575a8f179fa5f91121d751cb10fa38b7ee666e4b0d93fd"
+    },
+    {
+      "path": "docs/05_阶段路线图与验收门.md",
+      "bytes": 7028,
+      "sha256": "515183f7647ec751292f006349c403a5c1e471f3c36bd0665e881ff62c421ca2"
+    },
+    {
+      "path": "docs/06_工程纪律与路线变更控制.md",
+      "bytes": 3372,
+      "sha256": "0cae1669488c6b4027d354094c840e9ac5c1e678e5f9494218e07a1e4538977e"
+    },
+    {
+      "path": "docs/07_PAE已知事实基线_2026-11-30.md",
+      "bytes": 5816,
+      "sha256": "58a42b039bd266fbd3358ffb725cc06761232e9085627c3f0dbc503d663def8e"
+    },
+    {
+      "path": "docs/08_本地AI执行顺序与使用方法.md",
+      "bytes": 2216,
+      "sha256": "25ac047f120da660e0ba29b45e4faed97d3c1abebf61958d24dd2ff85b64d9cc"
+    },
+    {
+      "path": "projects/AvatarForge_PROJECT_RULES.md",
+      "bytes": 2215,
+      "sha256": "8eb0c9953d08428c4a16e2d3b56e107071891890a238a002f8635158f58ca582"
+    },
+    {
+      "path": "projects/PAE_PROJECT_RULES.md",
+      "bytes": 2398,
+      "sha256": "78ca86e1a5576645dcbf6ef9a2eb40351b67b9166ac7e244f6a562c240d9e7b1"
+    },
+    {
+      "path": "prompts/avatarforge/01_AssetCatalog与CharacterSpec最小闭环.md",
+      "bytes": 2061,
+      "sha256": "99782e4fe3b72edec7f49b132037c01513dfb626262a120a06363ea4c9a4603d"
+    },
+    {
+      "path": "prompts/avatarforge/02_参数映射与角色编辑闭环.md",
+      "bytes": 1428,
+      "sha256": "dcb885135fb5115512f0076f93f2d3be357a2f272807aa33e83aaf3820e7b355"
+    },
+    {
+      "path": "prompts/avatarforge/03_原创风格化角色生产切片.md",
+      "bytes": 1260,
+      "sha256": "3897560c4725c180ba75f091fe2abd590dabf843ee62982bfe0407f37b229ab0"
+    },
+    {
+      "path": "prompts/avatarforge/04_AI与图片转3D方案评估.md",
+      "bytes": 1469,
+      "sha256": "6023fbb13ea829845dee39152e9df5f8e7cc54a7209e6347a7640be366423e68"
+    },
+    {
+      "path": "prompts/common/00_双仓库本机基线确认_只读.md",
+      "bytes": 2463,
+      "sha256": "1f068812d34c6ac7ac145526daca937216e21136bab9d2b9979ad4ac5b741ead"
+    },
+    {
+      "path": "prompts/common/01_阶段任务通用协议.md",
+      "bytes": 1112,
+      "sha256": "06d2f1088d4a25bcee229bef3774fa12f93b5349004eee44f24beaea72f41153"
+    },
+    {
+      "path": "prompts/integration/01_跨仓库垂直切片集成验收.md",
+      "bytes": 1393,
+      "sha256": "1a1b45eb71b33debd8631ec8f6499b908b17e18251a440aa681af34a5b4647a9"
+    },
+    {
+      "path": "prompts/pae/01_新人脸OBJ到Android真机Spike.md",
+      "bytes": 2802,
+      "sha256": "efae94bf0297683fe8d8282ff092d2243167fae791c9068b47a806c5f35ae0e2"
+    },
+    {
+      "path": "prompts/pae/03_RigV2权重与动画质量.md",
+      "bytes": 1327,
+      "sha256": "426e838012713cd9c94c0ff2e90a941d2aa8b08398f19138912c778a9507403d"
+    },
+    {
+      "path": "prompts/pae/04_Renderer材质与写实视觉垂直切片.md",
+      "bytes": 1359,
+      "sha256": "5ea5ef5392c95cb0541e6358724602bc15d35b7aa51d380b4d9a9961fcb47d55"
+    },
+    {
+      "path": "prompts/review/01_独立代码审查与复盘.md",
+      "bytes": 1173,
+      "sha256": "b13264a9f4f73a39e599a395fb353111cfca8ac791b0afe8ef175cb835980a2c"
+    }
+  ]
+}

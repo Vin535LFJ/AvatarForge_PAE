@@ -1,0 +1,6 @@
+﻿== VERIFY STAGED BYTES (check-attr aware) ==
+  MISMATCH: app/foo.cpp
+  staged=1  byte-mismatches=1
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\verify-staged.txt
+ROUND ERROR: FAIL: 1 staged file(s) differ from working tree
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\error.txt

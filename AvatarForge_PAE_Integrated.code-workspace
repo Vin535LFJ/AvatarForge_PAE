@@ -1,0 +1,42 @@
+{
+  "folders": [
+    {
+      "name": "AvatarForge — 角色生产系统",
+      "path": "repos/AvatarForge"
+    },
+    {
+      "name": "ProceduralAvatarEngine — 引擎与 Runtime",
+      "path": "repos/ProceduralAvatarEngine"
+    },
+    {
+      "name": "Final Baseline v1.0 — 统一路线文档（只读参考）",
+      "path": "docs/AvatarForge_PAE_Final_Baseline_v1.0"
+    },
+    {
+      "name": "backups — 迁移/分支备份（只读参考）",
+      "path": "backups"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true,
+      "**/.gradle": true,
+      "**/.cxx": true,
+      "**/build": true,
+      "**/build-host": true,
+      "**/build-host-ws": true
+    },
+    "search.exclude": {
+      "**/backups/**": true,
+      "**/.gradle/**": true,
+      "**/build-host*/**": true,
+      "**/app/build/**": true,
+      "**/app/.cxx/**": true
+    }
+  },
+  "extensions": {},
+  "launch": {
+    "configurations": [],
+    "compounds": []
+  }
+}

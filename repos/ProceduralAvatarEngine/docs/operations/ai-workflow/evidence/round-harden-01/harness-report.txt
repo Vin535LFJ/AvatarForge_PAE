@@ -1,0 +1,27 @@
+﻿[OK] case 01 N1 wp4 nonzero -> FAIL: expected_exit=1 actual_exit=1 :: test suite wp4 exit=1 must fail round
+[OK] case 02 N1b wp3 nonzero -> FAIL: expected_exit=1 actual_exit=1 :: test suite wp3 exit=1 must fail round
+[OK] case 03 N1c host nonzero -> FAIL: expected_exit=1 actual_exit=1 :: test suite ht exit=1 must fail round
+[OK] case 04 N0 build fail -> FAIL: expected_exit=1 actual_exit=1 :: build exit=1 must fail
+[OK] case 05 N2 EXE missing -> BLOCKED: expected_exit=2 actual_exit=2 :: missing required wp3 exe must block
+[OK] case 06 N3a ctest dir missing -> BLOCKED: expected_exit=2 actual_exit=2 :: missing ctest dir must block
+[OK] case 07 N3b ctest nonzero -> FAIL: expected_exit=1 actual_exit=1 :: ctest exit=1 must fail round
+[OK] case 08 N4 build warnings -> FAIL: expected_exit=1 actual_exit=1 :: 2 warnings > MaxWarnings 0 must fail
+[OK] case 09 P4 build warnings allowed -> PASS: expected_exit=0 actual_exit=0 :: 2 warnings <= MaxWarnings 5 passes
+[OK] case 10 N5a production unstaged -> FAIL: expected_exit=1 actual_exit=1 :: unstaged production change must fail
+[OK] case 11 N5b production staged -> FAIL: expected_exit=1 actual_exit=1 :: staged production change must fail
+[OK] case 12 N5c production untracked -> FAIL: expected_exit=1 actual_exit=1 :: untracked production change must fail
+[OK] case 13 P5 production allowed -> PASS: expected_exit=0 actual_exit=0 :: -AllowProductionChange downgrades to pass
+[OK] case 14 N6 paht mismatch -> FAIL: expected_exit=1 actual_exit=1 :: paht current != expected must fail
+[OK] case 15 P6 paht invariant -> PASS: expected_exit=0 actual_exit=0 :: paht current == expected passes
+[OK] case 16 N7 branch mismatch -> BLOCKED: expected_exit=2 actual_exit=2 :: current branch != target must block commit
+[OK] case 17 N9a commit no AllowWrite -> BLOCKED: expected_exit=2 actual_exit=2 :: commit without -AllowWrite must block
+[OK] case 18 N9b push no AllowWrite -> BLOCKED: expected_exit=2 actual_exit=2 :: push without -AllowWrite must block
+[OK] case 19 N10 staged bytes mismatch -> FAIL: expected_exit=1 actual_exit=1 :: staged != working tree must fail
+[OK] case 20 P10 staged bytes clean -> PASS: expected_exit=0 actual_exit=0 :: staged == working tree passes
+[OK] case 21 N8 remote != local -> FAIL: expected_exit=1 actual_exit=1 :: remote missing branch != local HEAD must fail
+[OK] case 22 P8 remote == local -> PASS: expected_exit=0 actual_exit=0 :: after push remote == local passes
+[OK] case 23 N14 remote ahead -> FAIL: expected_exit=1 actual_exit=1 :: origin ahead of local HEAD must fail verify-remote
+[OK] case 24 P1 all-pass round -> PASS: expected_exit=0 actual_exit=0 :: clean build/test/boundary round passes
+[OK] case 25 P2 commit authorized+whitelist -> PASS: expected_exit=0 actual_exit=0 :: authorized commit within whitelist passes
+[OK] case 26 N11 staged outside whitelist -> FAIL: expected_exit=1 actual_exit=1 :: staged path outside -AllowedPaths must fail
+harness: 26 checks, 0 unexpected

@@ -1,0 +1,43 @@
+# Build output
+/build/
+/out/
+/cmake-build-*/
+/.gradle/
+**/build/
+
+# IDE/editor
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+
+# Generated runtime output and caches
+/cache/
+/tmp/
+/logs/
+/reports/generated/
+
+# Large AI model weights and datasets: keep provenance/manifests, not weights in Git
+/models/
+/checkpoints/
+/weights/
+/datasets/private/
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.engine
+*.plan
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db

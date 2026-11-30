@@ -1,0 +1,4 @@
+﻿== TEST REGRESSION (fail-closed) ==
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\tests-summary.txt
+ROUND ERROR: BLOCKED: required test EXE missing: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\ws\build-host\human-template-poc\pae_wp3_tests.exe
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\error.txt

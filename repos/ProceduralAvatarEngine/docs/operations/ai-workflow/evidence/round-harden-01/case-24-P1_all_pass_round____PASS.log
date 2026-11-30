@@ -1,0 +1,31 @@
+﻿== BASELINE (read-only) ==
+  HEAD       : 186391b3e98e805da11aca0ccb6421e8fba68735
+  branch     : poc-sm/shape-model-v2
+  identity   : 169535939+Vin535LFJ@users.noreply.github.com
+  ahead/behind (remote...local): fatal: ambiguous argument 'origin/poc-sm/shape-model-v2...HEAD': unknown revision or path not in the working tree. Use '--' to separate paths from revisions, like this: 'git <command> [<revision>...] -- [<file>...]'
+  paht sha256: a632d5cb6f8646e2af98f495ae2cf745bbf550364c9249296c272b1d62ccd4c6
+  tracked    : clean
+  untracked  : none
+  recent host src writes (other-agent check):
+    11-29 01:04  dummy.cpp
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\baseline.txt
+== BUILD ==
+  build exit=0  warnings=0  errors=0  maxWarnings=0
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\build.log
+== TEST REGRESSION (fail-closed) ==
+  wp3: exit=0  == stub pae_wp3_tests exit=0 ==
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\tests-wp3.log
+  wp4: exit=0  == stub pae_wp4_tests exit=0 ==
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\tests-wp4.log
+  ht: exit=0  == stub pae_ht_tests exit=0 ==
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\tests-ht.log
+  ctest: exit=0  
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\tests-ctest.log
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\tests-summary.txt
+== BOUNDARY (production zero-diff + paht invariance, fail-closed) ==
+  production paths: zero diff (staged+unstaged+untracked)
+  paht current : a632d5cb6f8646e2af98f495ae2cf745bbf550364c9249296c272b1d62ccd4c6
+  paht expected: a632d5cb6f8646e2af98f495ae2cf745bbf550364c9249296c272b1d62ccd4c6
+  log: C:\Users\Giant\AppData\Local\Temp\pae-round-harness\out\boundary.txt
+  paht: invariant
+stage 'round' PASS.
