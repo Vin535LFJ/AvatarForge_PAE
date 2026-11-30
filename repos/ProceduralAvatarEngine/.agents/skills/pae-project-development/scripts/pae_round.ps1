@@ -45,7 +45,7 @@ param(
     [ValidateSet('baseline','build','test','boundary','recompress','verify-staged','commit','push','verify-remote','round')]
     [string]$Stage = 'baseline',
     [string]$OutDir = (Join-Path $env:TEMP 'pae-round'),
-    [string]$Branch = 'poc-sm/shape-model-v2',
+    [string]$Branch = 'master',   # 2026-11-30 单仓化：总目录为唯一仓库，主分支 master（原 poc-sm/shape-model-v2）
     [string]$MessageFile = '',
     [string]$ImageSrc = '',
     [string]$ImageDst = '',
