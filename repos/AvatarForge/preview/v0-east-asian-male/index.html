@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b27"><title>AvatarForge · East Asian Male 01</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b121b;--panel:#142231;--line:#ffffff20;--muted:#aab8c2;--text:#eef3f5;--sand:#d6c29f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 70% -10%,#263b4c,transparent 65%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,"Microsoft YaHei",sans-serif}
+a{color:#d2e1df}a:hover{color:white}.shell{max-width:1380px;margin:auto;padding:26px clamp(14px,3vw,40px) 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}.brand{letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:#d1dce0}.tag{color:#adbdc5;font-size:11px;letter-spacing:.12em}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:20px}.eyebrow{color:var(--sand);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}h1{font-size:clamp(32px,4vw,52px);font-weight:560;letter-spacing:-.045em;line-height:1.05;margin:0}.intro p{color:#b7c4cc;max-width:650px;font-size:14px;margin:12px 0 0}.state{border:1px solid #cadbc944;border-radius:99px;padding:8px 13px;color:#d4e0d7;font-size:11px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(285px,.72fr);gap:16px}.card{background:linear-gradient(145deg,#1a2b3c,#101b28);border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 20px 55px #0003}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:17px 19px;color:#d5e0e3}.bar strong{font-size:12px;letter-spacing:.14em;text-transform:uppercase}.bar span{font-size:11px;color:var(--muted)}
+.stage{height:min(70vh,700px);min-height:480px;position:relative;background:radial-gradient(ellipse at 50% 43%,#e3e5e4,#cbd2d2 60%,#b8c1c4)}model-viewer{width:100%;height:100%;display:block;background:transparent;--poster-color:transparent}.loading{position:absolute;inset:0;display:grid;place-items:center;color:#34434a;font-size:12px;pointer-events:none}.stage.ready .loading{display:none}.stage.error .loading{color:#8a3434;text-align:center;padding:25px}.drag{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#14202dc9;color:#eaf0ed;border-radius:99px;padding:7px 12px;font-size:10px;letter-spacing:.1em;pointer-events:none;white-space:nowrap}
+.controls{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px 17px;border-top:1px solid var(--line)}button{border:1px solid #d3e1e422;background:#ffffff09;color:#d2dde1;border-radius:10px;padding:9px 11px;font:inherit;font-size:11px;cursor:pointer}button:hover{background:#ffffff19;color:#fff}button[aria-pressed=true]{background:#cbd9d0;color:#17242a;border-color:#cbd9d0}button.primary{margin-left:auto;background:var(--sand);color:#1c2528;border-color:var(--sand);font-weight:650}
+.side{padding:21px;display:flex;flex-direction:column;gap:17px}.label{color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.name{font-size:21px;margin-top:6px;font-weight:580}.desc{font-size:13px;color:#b7c4cc;margin:7px 0 0}.rule{height:1px;background:var(--line)}.facts{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fact b{display:block;font-size:17px;font-weight:570}.fact span{color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.features{display:grid;gap:9px;color:#c7d3d8;font-size:12px}.features span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#a9bdaf;margin-right:10px}.license{margin-top:auto;background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:13px;color:#b9c7ce;font-size:11px}.license b{color:#dfe9e4}
+.gallery-title{display:flex;justify-content:space-between;align-items:baseline;margin:18px 3px 10px;gap:10px}.gallery-title b{font-size:12px;letter-spacing:.14em;text-transform:uppercase}.gallery-title span{color:var(--muted);font-size:11px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.shot{padding:7px}.shot img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#d3d8d8;border-radius:12px}.shot figcaption{display:flex;justify-content:space-between;color:#cbd6da;font-size:11px;padding:8px 4px 2px}.shot small{color:var(--muted)}
+.notes{display:grid;grid-template-columns:1.2fr 1fr;gap:11px;margin-top:13px}.note{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:#ffffff06;color:#b6c3ca;font-size:11px}.note b{color:#e0e8e4}.warn{border-left:2px solid #c5a77b;color:#d5c7af}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .license{grid-column:1/-1}.stage{height:62vh}}
+@media(max-width:600px){.tag{display:none}.intro{align-items:start;flex-direction:column}.stage{min-height:410px}.side{display:flex}.gallery{gap:6px}.shot{padding:5px}.notes{grid-template-columns:1fr}button.primary{margin-left:0}}
+</style></head>
+<body><main class="shell">
+<header><div class="brand">◈ &nbsp; AVATARFORGE / CHARACTER LAB</div><div class="tag">V0 · ASSET-FIRST VERTICAL SLICE · DEC 2026</div></header>
+<section class="intro"><div><div class="eyebrow">Realistic Human 01 · Candidate V0</div><h1>East Asian Male</h1><p>一个可实际旋转的完整静态 3D 角色样板。优先用已声明 CC0 的成品网格验证外观目标，不把 Stage1 灰模继续当最终脸部路线。</p></div><div class="state">Interactive GLB · Static Mesh</div></section>
+<section class="layout">
+<article class="card"><div class="bar"><strong>Live 3D Preview</strong><span>拖拽旋转 · 滚轮缩放 · 触屏可用</span></div>
+<div class="stage" id="stage"><div class="loading" id="load-state">正在从 CC0 资产源加载 3D 网格…</div>
+<model-viewer id="character" src="https://cdn.mint.gg/owned-artifacts/2b6514faa3208b8467ac367890c1b15d9246a5399dcf2d9813ba639a95f6b8f9" alt="Realistic Young Asian Man full-body 3D model" loading="eager" reveal="auto" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1.05" shadow-softness=".9" environment-image="neutral" exposure="1" tone-mapping="neutral" camera-target="0m .95m 0m" camera-orbit="0deg 75deg 3.85m" field-of-view="30deg" min-camera-orbit="auto 20deg .18m" max-camera-orbit="auto 160deg 8m"></model-viewer>
+<div class="drag">DRAG TO ORBIT · SCROLL TO ZOOM</div></div>
+<nav class="controls" aria-label="Fixed camera presets">
+<button data-view="front" aria-pressed="true">正面全身</button><button data-view="threeQuarter">3/4</button><button data-view="side">侧面</button><button data-view="back">背面</button><button data-view="face">脸部近景</button><button data-view="eyes">眼部近景</button><button data-view="hair">头发近景</button><button id="reset">重置镜头</button><button id="autorotate" class="primary" aria-pressed="false">自动旋转</button></nav></article>
+<aside class="card side">
+<div><div class="label">Asset candidate</div><div class="name">Realistic Young Asian Man</div><p class="desc">短黑发、自然肤色、白色 T 恤、藏蓝开衫、灰色长裤与白鞋。人物全身为一个带纹理的 GLB 网格。</p></div><div class="rule"></div>
+<div class="facts"><div class="fact"><b>18,950</b><span>Triangles</span></div><div class="fact"><b>1.3 MB</b><span>GLB · Embedded</span></div><div class="fact"><b>3</b><span>Textures</span></div><div class="fact"><b>1.91 m</b><span>Source height</span></div><div class="fact"><b>1</b><span>Mesh / Material</span></div><div class="fact"><b>CC0 1.0</b><span>Publisher-declared</span></div></div>
+<div class="rule"></div><div><div class="label" style="margin-bottom:11px">Visible components</div><div class="features"><span>头脸、眼睛与短黑发</span><span>现代分层服装</span><span>嵌入皮肤与服装纹理</span></div></div>
+<div class="license"><b>License / Provenance</b><br>来源：<a href="https://mint.gg/free-3d-models/realistic-young-asian-man" target="_blank" rel="noopener">Mint · model page</a>。发布页将模型及 3 张纹理声明为 CC0 1.0，允许修改和再分发。预览器使用 Google model-viewer 4.4.0（Apache-2.0）。本仓库仅引用上游 CDN，未复制 GLB；二进制哈希尚未本地复核。</div>
+</aside></section>
+<section><div class="gallery-title"><b>Reference Turnaround</b><span>发布方由同一 GLB 渲染的视图 · 非本项目截图</span></div><div class="gallery">
+<figure class="card shot"><img src="https://mint.gg/free-3d-models/realistic-young-asian-man-front.webp" alt="Publisher rendered front view"><figcaption><span>Front</span><small>正面</small></figcaption></figure>
+<figure class="card shot"><img src="https://mint.gg/free-3d-models/realistic-young-asian-man-side.webp" alt="Publisher rendered side view"><figcaption><span>Side</span><small>侧面</small></figcaption></figure>
+<figure class="card shot"><img src="https://mint.gg/free-3d-models/realistic-young-asian-man-back.webp" alt="Publisher rendered back view"><figcaption><span>Back</span><small>背面</small></figcaption></figure>
+</div></section>
+<section class="notes"><div class="note"><b>当前切片边界</b><br>本版交付“完整静态角色资产 → 浏览器实时渲染 → 旋转与固定机位切换”。发布页明确说明它没有骨骼、蒙皮权重或动画，不是可动画生产角色，也未接入 PAE Android。</div><div class="note warn"><b>需要人工审美复核</b><br>发布方描述为 young adult。请重点查看脸部近景、眼睛与侧面轮廓；“帅气、自然、约 30 岁”尚未由项目负责人验收。网页加载需要网络。</div></section>
+</main>
+<script>
+(()=>{const v=document.querySelector('#character'),stage=document.querySelector('#stage');const p={
+front:{orbit:'0deg 75deg 3.85m',target:'0m .95m 0m',fov:'30deg'},
+threeQuarter:{orbit:'38deg 75deg 3.85m',target:'0m .95m 0m',fov:'30deg'},
+side:{orbit:'90deg 75deg 3.85m',target:'0m .95m 0m',fov:'30deg'},
+back:{orbit:'180deg 75deg 3.85m',target:'0m .95m 0m',fov:'30deg'},
+face:{orbit:'0deg 88deg .78m',target:'0m 1.70m 0m',fov:'30deg'},
+eyes:{orbit:'0deg 88deg .34m',target:'0m 1.735m 0m',fov:'30deg'},
+hair:{orbit:'0deg 76deg .66m',target:'0m 1.79m 0m',fov:'30deg'}};
+function setView(n){const x=p[n];if(!x)return;v.cameraOrbit=x.orbit;v.cameraTarget=x.target;v.fieldOfView=x.fov;if(v.jumpCameraToGoal)v.jumpCameraToGoal();document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===n)))}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+document.querySelector('#reset').addEventListener('click',()=>setView('front'));
+document.querySelector('#autorotate').addEventListener('click',e=>{v.autoRotate=!v.autoRotate;e.currentTarget.setAttribute('aria-pressed',String(v.autoRotate));e.currentTarget.textContent=v.autoRotate?'停止旋转':'自动旋转'});
+v.addEventListener('load',()=>stage.classList.add('ready'));
+v.addEventListener('error',()=>{stage.classList.add('error');document.querySelector('#load-state').textContent='加载失败：请检查网络或上游模型地址'});
+})();
+</script></body></html>

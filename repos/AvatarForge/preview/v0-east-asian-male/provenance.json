@@ -1,0 +1,57 @@
+{
+  "schema": "avatarforge.asset-provenance/0.1",
+  "asset_id": "mint-realistic-young-asian-man-v0",
+  "display_name": "Realistic Young Asian Man",
+  "role": "V0 complete static visual sample for AvatarForge browser preview",
+  "source": {
+    "publisher": "Mint",
+    "page_url": "https://mint.gg/free-3d-models/realistic-young-asian-man",
+    "direct_glb_url": "https://cdn.mint.gg/owned-artifacts/2b6514faa3208b8467ac367890c1b15d9246a5399dcf2d9813ba639a95f6b8f9",
+    "source_created_date": "2026-12-05",
+    "page_reviewed_date": "2026-12-10",
+    "description": "Young East Asian adult male, short dark hair, white T-shirt, open navy cardigan, gray trousers, white shoes, natural skin tones."
+  },
+  "license": {
+    "spdx": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "PUBLISHER_DECLARED",
+    "publisher_statement": "Mint states the model and all three embedded textures are dedicated under CC0 1.0 and may be modified and redistributed, including commercial use, without attribution.",
+    "attribution_required": false,
+    "verification_note": "The public asset page and CC0 deed were reviewed. The binary GLB was not downloaded in this environment, so its exact hash and embedded image contents were not independently inspected."
+  },
+  "technical": {
+    "format": "glTF 2.0 binary (GLB)",
+    "static_mesh": true,
+    "rigged": false,
+    "skin_weights": false,
+    "animations": false,
+    "meshes": 1,
+    "materials": 1,
+    "textures_embedded": 3,
+    "triangles": 18950,
+    "welded_vertices": 9477,
+    "dimensions_m": [0.615, 1.91, 0.383],
+    "up_axis": "+Y",
+    "reported_file_bytes": 1283436,
+    "local_binary_sha256": null,
+    "local_copy_committed": false
+  },
+  "preview": {
+    "renderer": "Google model-viewer",
+    "version": "4.4.0",
+    "renderer_license": "Apache-2.0",
+    "camera_presets": ["front_full", "three_quarter_full", "side_full", "back_full", "face_closeup", "eyes_closeup", "hair_closeup"],
+    "publisher_reference_images": [
+      "https://mint.gg/free-3d-models/realistic-young-asian-man-front.webp",
+      "https://mint.gg/free-3d-models/realistic-young-asian-man-side.webp",
+      "https://mint.gg/free-3d-models/realistic-young-asian-man-back.webp"
+    ]
+  },
+  "acceptance": {
+    "asset_integrity": "NOT_VERIFIED_LOCAL_BINARY_NOT_DOWNLOADED",
+    "browser_runtime": "NOT_RUN_IN_THIS_ENVIRONMENT",
+    "aesthetic_acceptance": "PENDING_OWNER_REVIEW",
+    "android_runtime": "OUT_OF_SCOPE_NOT_INTEGRATED",
+    "animation": "NOT_AVAILABLE_STATIC_SOURCE_ASSET"
+  }
+}
