@@ -28,6 +28,10 @@ public:
     void setDebugView(int view);
     // VR-1B WP2.1: .paht bytes read from APK assets (additive JNI entry).
     void setTemplateBytes(std::string bytes);
+    // F1/M2 (additive): Stage1 .paht bytes read from APK assets.
+    void setStage1Bytes(std::string bytes);
+    // F1/M4 (additive): stage1-eyes.bin sidecar bytes read from APK assets.
+    void setStage1EyesBytes(std::string bytes);
     void setSkinTextureBytes(std::string bytes);
     // Interactive camera: op is a CameraOp value, delta carries the gesture.
     void cameraCommand(int op, const Vec3& delta);

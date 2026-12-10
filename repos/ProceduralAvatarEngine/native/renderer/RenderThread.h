@@ -38,6 +38,8 @@ enum class RenderCommandType : int {
     CameraOrbit, // interactive camera: orbit / zoom / pan / reset
     DebugView,
     SetTemplateBytes, // VR-1B WP2.1: APK asset bytes for the static human template
+    SetStage1Bytes, // F1/M2 (additive): APK asset bytes for the Stage1 grey clay template (mode 6)
+    SetStage1EyesBytes, // F1/M4 (additive): stage1-eyes.bin sidecar bytes (mode 6)
     SetSkinTextureBytes, // Demo Level 2: CC0 skin atlas bytes (PBR appearance)
     Shutdown
 };
@@ -91,6 +93,8 @@ public:
     void postCameraOrbit(int op, const Vec3& delta); // interactive camera
     void postDebugView(int view);      // 0 shading / 1 wireframe / 2 normals / 3 clay / 4 material / 5 weights / 6 outline / 7 UV
     void postTemplateBytes(std::string bytes); // VR-1B WP2.1: .paht bytes read from APK assets
+    void postStage1Bytes(std::string bytes); // F1/M2: Stage1 .paht bytes read from APK assets
+    void postStage1EyesBytes(std::string bytes); // F1/M4: stage1-eyes.bin sidecar bytes
     void postSkinTextureBytes(std::string bytes); // Demo Level 2: skin atlas bytes
     std::string getStats() const;
 
@@ -102,6 +106,7 @@ private:
     bool ensureP1aGeometry(int detailLevel);
     bool ensureCanonicalGeometry(int detailLevel);
     bool ensureTemplateGeometry();  // VR-1B WP2: static .paht human template (mode 4)
+    bool ensureStage1Geometry(); // F1/M2: static Stage1 grey clay template (mode 6)
     bool ensureTemplateSkinnedGeometry();  // Demo D1: pose-drivable .paht template (mode 5)
     bool validateCanonicalGpuPath(const SkinnedGpuMesh& renderMesh,
                                   const MeshData& cpuMesh,
@@ -160,12 +165,36 @@ private:
     BodyJoints cachedTemplateJoints_{};
     bool hasCachedTemplateSkinned_ = false;
     std::string templateSkinnedStatus_ = "template-skinned=not-loaded";
+    // F1/M2 (additive): Stage1 East Asian Male 01 grey clay template (mode 6).
+    // Loaded from its own .paht (pae_stage1_compiler output: body topology +
+    // eye auxPositions + PAE distance weights) through an additive JNI entry.
+    // Rendered as a static gray-clay mesh exactly like mode 4: identity bone
+    // palette, no LegacyRigV1 / UBO[22] / 64B packing / JNI-change.
+    SkinnedGpuMesh stage1Mesh_;
+    SkinnedGpuMesh stage1Lines_;
+    MeshData cachedStage1Mesh_;
+    MeshData cachedStage1SkinnedMesh_;  // M3: Top-4 weights remapped to BoneId
+    Skeleton cachedStage1Skeleton_{};
+    BodyJoints cachedStage1Joints_{};
+    bool hasCachedStage1Skinned_ = false;
+    bool hasCachedStage1_ = false;
+    std::string stage1Status_ = "stage1=not-loaded";
+    std::string stage1AssetBytes_;
+    bool hasStage1AssetBytes_ = false;
+    // F1/M4 (additive): eye sidecar (stage1-eyes.bin) drives the two eyeballs
+    // as a separate SkinnedGpuMesh drawn with materialId 3 (specular eye
+    // white, no texture while brown_eye.png license is unverified).
+    SkinnedGpuMesh stage1EyeMesh_;
+    std::string stage1EyesBytes_;
+    bool hasStage1EyesBytes_ = false;
+    bool stage1EyesBuilt_ = false;
     // Demo Level 2: CC0 skin atlas texture for the mode-5 PBR appearance pass.
     GLuint skinTexture_ = 0;
     bool hasSkinTexture_ = false;
     std::string pendingSkinBytes_;
     GLint uniformSkinTex_ = -1;
     GLint uniformHasSkinTex_ = -1;
+    GLint uniformSkinRegionRough_ = -1; // F1/M4c: region-dependent skin roughness toggle
     PatchGenerationReport patchReport_;
     character::TorsoShoulderTimings p1aTimings_{};
     SkinnedGpuMesh avatarMesh_;

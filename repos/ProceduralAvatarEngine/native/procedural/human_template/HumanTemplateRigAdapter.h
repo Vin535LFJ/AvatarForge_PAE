@@ -26,6 +26,8 @@ struct DynamicHumanMesh {
     BodyJoints joints;      // PAHT joint heads (grounded)
     int mappedBones = 0;    // PAHT bones successfully mapped to BoneId
     long weightedVertices = 0;
+    float groundOffset = 0.0f; // body ground translation; aux (eyes) needs the same offset
+
 };
 
 // Build a pose-drivable render mesh from a parsed template. Returns false on

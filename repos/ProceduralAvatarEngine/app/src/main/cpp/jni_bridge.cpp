@@ -204,9 +204,80 @@ Java_com_pae_host_NativeBridge_nativeLoadTemplateAsset(JNIEnv* env, jclass, jlon
     }
     std::string bytes(static_cast<const char*>(buffer), static_cast<size_t>(length));
     AAsset_close(asset);
-    runtime->setTemplateBytes(std::move(bytes));
+runtime->setTemplateBytes(std::move(bytes));
     PAE_LOGI("PAE_JNI", "template asset loaded: %s bytes=%zu", path.c_str(),
-             static_cast<size_t>(length));
+             static_cast<std::size_t>(length));
+    return JNI_TRUE;
+}
+
+// F1/M2 (additive): Stage1 grey clay template bytes from the APK asset.
+// Same shape as nativeLoadTemplateAsset; existing signatures untouched.
+JNIEXPORT jboolean JNICALL
+Java_com_pae_host_NativeBridge_nativeLoadStage1Asset(JNIEnv* env, jclass, jlong handle,
+                                                    jobject assetManager, jstring assetPath) {
+    auto* runtime = runtimeFromHandle(handle);
+    if (!runtime || !assetManager || !assetPath) return JNI_FALSE;
+    AAssetManager* manager = AAssetManager_fromJava(env, assetManager);
+    if (!manager) {
+        PAE_LOGE("PAE_JNI", "AAssetManager_fromJava returned null");
+        return JNI_FALSE;
+    }
+    const char* pathChars = env->GetStringUTFChars(assetPath, nullptr);
+    if (!pathChars) return JNI_FALSE;
+    const std::string path(pathChars);
+    env->ReleaseStringUTFChars(assetPath, pathChars);
+    AAsset* asset = AAssetManager_open(manager, path.c_str(), AASSET_MODE_BUFFER);
+    if (!asset) {
+        PAE_LOGE("PAE_JNI", "stage1 asset open failed: %s", path.c_str());
+        return JNI_FALSE;
+    }
+    const void* buffer = AAsset_getBuffer(asset);
+    const off_t length = AAsset_getLength(asset);
+    if (!buffer || length <= 0) {
+        PAE_LOGE("PAE_JNI", "stage1 asset buffer invalid: %s", path.c_str());
+        AAsset_close(asset);
+        return JNI_FALSE;
+    }
+    std::string bytes(static_cast<const char*>(buffer), static_cast<size_t>(length));
+    AAsset_close(asset);
+    runtime->setStage1Bytes(std::move(bytes));
+    PAE_LOGI("PAE_JNI", "stage1 asset loaded: %s bytes=%zu", path.c_str(),
+             static_cast<std::size_t>(length));
+    return JNI_TRUE;
+}
+
+// F1/M4 (additive): stage1-eyes.bin sidecar bytes from the APK asset.
+JNIEXPORT jboolean JNICALL
+Java_com_pae_host_NativeBridge_nativeLoadStage1EyesAsset(JNIEnv* env, jclass, jlong handle,
+                                                        jobject assetManager, jstring assetPath) {
+    auto* runtime = runtimeFromHandle(handle);
+    if (!runtime || !assetManager || !assetPath) return JNI_FALSE;
+    AAssetManager* manager = AAssetManager_fromJava(env, assetManager);
+    if (!manager) {
+        PAE_LOGE("PAE_JNI", "AAssetManager_fromJava returned null");
+        return JNI_FALSE;
+    }
+    const char* pathChars = env->GetStringUTFChars(assetPath, nullptr);
+    if (!pathChars) return JNI_FALSE;
+    const std::string path(pathChars);
+    env->ReleaseStringUTFChars(assetPath, pathChars);
+    AAsset* asset = AAssetManager_open(manager, path.c_str(), AASSET_MODE_BUFFER);
+    if (!asset) {
+        PAE_LOGE("PAE_JNI", "stage1 eyes asset open failed: %s", path.c_str());
+        return JNI_FALSE;
+    }
+    const void* buffer = AAsset_getBuffer(asset);
+    const off_t length = AAsset_getLength(asset);
+    if (!buffer || length <= 0) {
+        PAE_LOGE("PAE_JNI", "stage1 eyes asset buffer invalid: %s", path.c_str());
+        AAsset_close(asset);
+        return JNI_FALSE;
+    }
+    std::string bytes(static_cast<const char*>(buffer), static_cast<size_t>(length));
+    AAsset_close(asset);
+    runtime->setStage1EyesBytes(std::move(bytes));
+    PAE_LOGI("PAE_JNI", "stage1 eyes asset loaded: %s bytes=%zu", path.c_str(),
+             static_cast<std::size_t>(length));
     return JNI_TRUE;
 }
 

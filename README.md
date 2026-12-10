@@ -1,5 +1,9 @@
 # AvatarForge × ProceduralAvatarEngine
 
+## 当前 AI 接手入口
+
+从 [AI_IMPLEMENTATION_BRIEF_2026-12-10.md](AI_IMPLEMENTATION_BRIEF_2026-12-10.md) 开始：它记录用户最新目标、两项目职责、已核对的 PAE 视觉问题、资产/许可边界、Deep Research 提示词和下一阶段实施顺序。该文件是交接入口，不取代子项目的 `AGENTS.md`、PAE `AGENT.md`、已接受 ADR 或正式状态板。
+
 本目录是**唯一 Git 仓库**（monorepo），远端 `https://github.com/Vin535LFJ/AvatarForge_PAE.git`，主分支 `master`。
 子项目是仓库内的两个文件夹，**不再各自带 `.git`**。
 

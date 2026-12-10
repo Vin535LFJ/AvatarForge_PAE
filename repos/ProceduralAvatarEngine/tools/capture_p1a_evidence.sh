@@ -5,7 +5,8 @@ set -u
 SER=MAX0019111000104
 OUT="docs/phases/P1A-geometry-poc/evidence"
 ADB="E:/AndroidSdk/platform-tools/adb.exe"
-PROBE="C:/Users/Giant/Desktop/GITCODE/Procedural Avatar Engine/tools/png_probe.py"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROBE="${PROBE:-$SCRIPT_DIR/png_probe.py}"
 export MSYS_NO_PATHCONV=1
 
 coverage() {

@@ -98,6 +98,7 @@ void diffuseAxillaWeights(MeshData& mesh, const BodyJoints& j) {
 
 bool buildDynamicHumanMesh(const HumanTemplate& t, DynamicHumanMesh& out, std::string& error) {
     out = DynamicHumanMesh{};
+    out.groundOffset = 0.0f;
     MeshData mesh;
     StaticRenderMeshReport report;
     if (!buildStaticRenderMesh(t, mesh, report, error)) return false;
@@ -110,6 +111,7 @@ bool buildDynamicHumanMesh(const HumanTemplate& t, DynamicHumanMesh& out, std::s
         grounded.expand(v.position);
     }
     mesh.bounds = grounded;
+    out.groundOffset = groundOffset;
 
     // Index PAHT rig bones by name; helpers to read grounded joint positions.
     std::map<std::string, const RigBone*> byName;

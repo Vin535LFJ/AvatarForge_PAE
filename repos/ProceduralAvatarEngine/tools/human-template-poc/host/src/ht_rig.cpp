@@ -236,7 +236,13 @@ bool resolveJoints(const RigFile& file, const std::vector<D3>& positions, std::m
         D3 sum;
         long used = 0;
         for (long idx : j.objVertexIndices) {
-            const long id = idx - 1;  // 1-based OBJ index
+            // M5-A: mhskel joint indices are 0-BASED (verified against
+            // default.mhskel: 216/216 eight-vertex joints land exactly on a
+            // single base.obj joint group under index+1, i.e. base-0). The old
+            // idx-1 mixed the next file-order vertex into every joint
+            // (measured 2.594-83.251 mm error; root____tail/spine05____head
+            // off by 83.3 mm). base.obj positions[] is also 0-indexed here.
+            const long id = idx;
             if (id < 0 || id >= count) continue;
             sum += positions[static_cast<size_t>(id)];
             ++used;

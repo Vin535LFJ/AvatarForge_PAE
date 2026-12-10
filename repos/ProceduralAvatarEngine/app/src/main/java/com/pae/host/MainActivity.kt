@@ -94,6 +94,17 @@ class MainActivity : AppCompatActivity() {
             assets, "human_template/pae-human-base-mh-a8bc2d54.paht"
         )
         Log.i("PAE_UI", "template asset load -> $templateAssetOk")
+        // F1/M2 (additive): Stage1 East Asian Male 01 grey clay template
+        // (pae_stage1_compiler output) shipped in the APK, drives mode 6.
+        val stage1AssetOk = NativeBridge.loadStage1Asset(
+            assets, "human_template/stage1-east-asian-male-01.paht"
+        )
+        Log.i("PAE_UI", "stage1 asset load -> $stage1AssetOk")
+        // F1/M4: eyeball sidecar (stage1-eyes.bin) for the mode-6 eye meshes.
+        val stage1EyesOk = NativeBridge.loadStage1EyesAsset(
+            assets, "human_template/stage1-east-asian-male-01.eyes.bin"
+        )
+        Log.i("PAE_UI", "stage1 eyes asset load -> $stage1EyesOk")
         // Demo Level 2: CC0 MakeHuman skin atlas (PBR appearance for mode-5).
         val skinAssetOk = NativeBridge.loadSkinAsset(assets, "human_template/skin_bronze.png")
         Log.i("PAE_UI", "skin asset load -> $skinAssetOk")
@@ -164,10 +175,10 @@ class MainActivity : AppCompatActivity() {
             Log.i("PAE_UI", "anatomy preview -> $anatomyOn (bind pose, neutral material)")
         })
         buttons.addView(actionButton("BodyMode") {
-            previewMode = (previewMode + 1) % 6
+            previewMode = (previewMode + 1) % 7
             anatomyOn = previewMode == 1
             NativeBridge.setPreviewMode(previewMode)
-            Log.i("PAE_UI", "body mode -> $previewMode (0 avatar, 1 anatomy, 2 patch, 3 canonical, 4 human template, 5 dynamic human)")
+            Log.i("PAE_UI", "body mode -> $previewMode (0 avatar, 1 anatomy, 2 patch, 3 canonical, 4 human template, 5 dynamic human, 6 stage1 clay)")
         })
         buttons.addView(actionButton("View") {
             viewPreset = (viewPreset + 1) % 8
@@ -273,7 +284,7 @@ class MainActivity : AppCompatActivity() {
                 NativeBridge.setQuality(quality)
             }
             val generator = it2.getIntExtra("debug_generator", -1)
-            if (generator in 0..5) {
+            if (generator in 0..6) {
                 previewMode = generator
                 anatomyOn = generator == 1
                 NativeBridge.setPreviewMode(generator)

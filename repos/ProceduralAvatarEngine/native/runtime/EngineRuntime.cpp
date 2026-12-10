@@ -66,6 +66,14 @@ void EngineRuntime::setTemplateBytes(std::string bytes) {
     if (renderThread_) renderThread_->postTemplateBytes(std::move(bytes));
 }
 
+void EngineRuntime::setStage1Bytes(std::string bytes) {
+    if (renderThread_) renderThread_->postStage1Bytes(std::move(bytes));
+}
+
+void EngineRuntime::setStage1EyesBytes(std::string bytes) {
+    if (renderThread_) renderThread_->postStage1EyesBytes(std::move(bytes));
+}
+
 void EngineRuntime::setSkinTextureBytes(std::string bytes) {
     if (renderThread_) renderThread_->postSkinTextureBytes(std::move(bytes));
 }

@@ -31,6 +31,8 @@ object NativeBridge {
     private external fun nativeSetDebugView(handle: Long, view: Int)
     private external fun nativeCameraCommand(handle: Long, op: Int, dx: Float, dy: Float, dz: Float)
     private external fun nativeLoadTemplateAsset(handle: Long, assets: AssetManager, path: String): Boolean
+    private external fun nativeLoadStage1Asset(handle: Long, assets: AssetManager, path: String): Boolean
+    private external fun nativeLoadStage1EyesAsset(handle: Long, assets: AssetManager, path: String): Boolean
     private external fun nativeLoadSkinAsset(handle: Long, assets: AssetManager, path: String): Boolean
 
     fun create() {
@@ -105,6 +107,15 @@ object NativeBridge {
     /** VR-1B WP2.1: load the .paht human template from APK assets (additive JNI). */
     fun loadTemplateAsset(assets: AssetManager, path: String): Boolean =
         handle != 0L && nativeLoadTemplateAsset(handle, assets, path)
+
+    /** F1/M2 (additive): Stage1 grey clay template (mode 6); same shape as the
+     * mode-4 template entry, existing signatures untouched. */
+    fun loadStage1Asset(assets: AssetManager, path: String): Boolean =
+        handle != 0L && nativeLoadStage1Asset(handle, assets, path)
+
+    /** F1/M4: stage1-eyes.bin sidecar (eyeball mesh data), additive entry. */
+    fun loadStage1EyesAsset(assets: AssetManager, path: String): Boolean =
+        handle != 0L && nativeLoadStage1EyesAsset(handle, assets, path)
 
     /** Demo Level 2: load the CC0 skin atlas from APK assets (additive JNI). */
     fun loadSkinAsset(assets: AssetManager, path: String): Boolean =

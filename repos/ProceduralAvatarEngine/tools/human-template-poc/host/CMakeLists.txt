@@ -12,6 +12,7 @@ project(pae_human_template_proof CXX)
 # the engine's native/ tree is modified.
 
 set(PAE_REPO "" CACHE PATH "Path to a ProceduralAvatarEngine checkout (read-only)")
+set(PAE_HT_MAKEHUMAN_REPO "" CACHE PATH "Path to the pinned MakeHuman checkout (read-only; required by pae_ht_tests)")
 option(PAE_HT_BUILD_TESTS "Build the assert-based host tests" ON)
 
 if(NOT CMAKE_BUILD_TYPE)
@@ -45,10 +46,16 @@ add_executable(pae_ht_pipeline src/pipeline_main.cpp)
 target_link_libraries(pae_ht_pipeline PRIVATE pae_ht)
 
 if(PAE_HT_BUILD_TESTS)
+  if(NOT PAE_HT_MAKEHUMAN_REPO)
+    message(FATAL_ERROR "PAE_HT_MAKEHUMAN_REPO is required when PAE_HT_BUILD_TESTS=ON")
+  endif()
   add_executable(pae_ht_tests src/tests_main.cpp)
   target_link_libraries(pae_ht_tests PRIVATE pae_ht)
   enable_testing()
-  add_test(NAME pae_ht_tests COMMAND pae_ht_tests)
+  add_test(NAME pae_ht_tests COMMAND pae_ht_tests
+    "${PAE_HT_MAKEHUMAN_REPO}/makehuman/data"
+    "${PAE_HT_MAKEHUMAN_REPO}"
+    "${CMAKE_CURRENT_BINARY_DIR}/pae_ht_tests-scratch")
 endif()
 
 # PAE evidence helpers (read-only use of the engine's host code).
@@ -72,6 +79,26 @@ if(PAE_REPO)
   )
   target_include_directories(pae_ht_compiler PRIVATE "${PAE_NATIVE}")
   target_link_libraries(pae_ht_compiler PRIVATE pae_ht)
+
+  # WP9 (host-only): PAHT v3 -> OBJ+MTL bridge for the desktop preview.
+  add_executable(pae_paeht_obj_export
+    src/wp9_paeht_obj_export_main.cpp
+    "${PAE_NATIVE}/procedural/human_template/PAEHumanTemplateFormat.cpp"
+  )
+  target_include_directories(pae_paeht_obj_export PRIVATE "${PAE_NATIVE}")
+  target_link_libraries(pae_paeht_obj_export PRIVATE pae_ht)
+
+  # WP8 Stage1 compiler: Stage1 East Asian Male 01 gray model -> PAHT v3
+  # container + sidecar manifest. Asset layout (plan §4.2 option B): body
+  # quads in topology (face-corner UV), the two-eye proxy in auxPositions,
+  # PAE distance weights over pos+aux; the manifest carries eye faces/UV
+  # (aux-relative indices) and input hashes/license. Host-only, additive.
+  add_executable(pae_stage1_compiler
+    src/wp8_stage1_compiler_main.cpp
+    "${PAE_NATIVE}/procedural/human_template/PAEHumanTemplateFormat.cpp"
+  )
+  target_include_directories(pae_stage1_compiler PRIVATE "${PAE_NATIVE}")
+  target_link_libraries(pae_stage1_compiler PRIVATE pae_ht)
 
   # WP3 host-only shape study: parameter calibration + named body types.
   add_executable(pae_wp3_shape_study

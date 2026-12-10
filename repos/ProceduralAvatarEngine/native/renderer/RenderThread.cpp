@@ -80,6 +80,7 @@ in vec2 vUv;
 flat in uvec4 vJoints;
 flat in vec4 vWeights;
 uniform vec3 uSkinColor;
+uniform float useSkinRegionRough_; // F1/M4c: region-dependent skin roughness (additive, default off)
 uniform vec3 uHairColor;
 uniform vec3 uClothColor;
 uniform vec3 uEyeColor;
@@ -193,6 +194,12 @@ void main() {
     vec3 sss = vec3(0.0);
     if (materialId < 0.5) {
         rough = 0.50; specStrength = 0.10;   // soft skin sheen between matte and plastic
+        // F1/M4c: region-dependent skin roughness (head/T-zone vs torso vs legs).
+        if (useSkinRegionRough_ > 0.5) {
+            if (vWorldPos.y > 1.45) { rough = 0.38; specStrength = 0.14; }
+            else if (vWorldPos.y > 0.85) { rough = 0.50; specStrength = 0.10; }
+            else { rough = 0.62; specStrength = 0.06; }
+        }
         if (uHasSkinTex > 0.5) {
             // Atlas uploaded as GL_RGBA8 (display-ready sRGB values, matching the
             // uniform-color pipeline); sample directly without extra gamma.
@@ -662,7 +669,7 @@ void RenderThread::postAnatomyPreview(bool on) {
 void RenderThread::postPreviewMode(int mode) {
     RenderCommand command;
     command.type = RenderCommandType::SetPreviewMode;
-    command.value = std::clamp(mode, 0, 5);
+    command.value = std::clamp(mode, 0, 6);
     std::lock_guard<std::mutex> lock(queueMutex_);
     queue_.push_back(command);
     queueCv_.notify_one();
@@ -704,6 +711,27 @@ void RenderThread::postTemplateBytes(std::string bytes) {
     queue_.push_back(command);
     queueCv_.notify_one();
 }
+
+void RenderThread::postStage1EyesBytes(std::string bytes) {
+    RenderCommand command;
+    command.type = RenderCommandType::SetStage1EyesBytes;
+    command.text = std::move(bytes);
+    std::lock_guard<std::mutex> lock(queueMutex_);
+    queue_.push_back(command);
+    queueCv_.notify_one();
+}
+
+// F1/M2 (additive): Stage1 .paht bytes from the APK asset, same shape as the
+// mode-4 template entry.
+void RenderThread::postStage1Bytes(std::string bytes) {
+    RenderCommand command;
+    command.type = RenderCommandType::SetStage1Bytes;
+    command.text = std::move(bytes);
+    std::lock_guard<std::mutex> lock(queueMutex_);
+    queue_.push_back(command);
+    queueCv_.notify_one();
+}
+
 
 void RenderThread::postSkinTextureBytes(std::string bytes) {
     RenderCommand command;
@@ -902,6 +930,11 @@ void RenderThread::processCommands() {
                              templateStatus_.c_str());
                     break;
                 }
+                if (command.value == 6 && !ensureStage1Geometry()) {
+                    PAE_LOGE("PAE_RENDER", "stage1 template load or upload failed: %s",
+                             stage1Status_.c_str());
+                    break;
+                }
                 if (command.value == 5 && !ensureTemplateSkinnedGeometry()) {
                     PAE_LOGE("PAE_RENDER", "dynamic human template load or upload failed: %s",
                              templateSkinnedStatus_.c_str());
@@ -932,7 +965,20 @@ void RenderThread::processCommands() {
                 PAE_LOGI("PAE_RENDER", "template asset bytes received: %zu",
                          templateAssetBytes_.size());
                 break;
-            case RenderCommandType::SetSkinTextureBytes: {
+            case RenderCommandType::SetStage1Bytes:
+                stage1AssetBytes_ = command.text;
+                hasStage1AssetBytes_ = !stage1AssetBytes_.empty();
+                PAE_LOGI("PAE_RENDER", "stage1 asset bytes received: %zu",
+                         stage1AssetBytes_.size());
+                break;
+            case RenderCommandType::SetStage1EyesBytes:
+                stage1EyesBytes_ = command.text;
+                hasStage1EyesBytes_ = !stage1EyesBytes_.empty();
+                stage1EyesBuilt_ = false;
+                PAE_LOGI("PAE_RENDER", "stage1 eyes sidecar received: %zu",
+                         stage1EyesBytes_.size());
+                break;
+                        case RenderCommandType::SetSkinTextureBytes: {
                 DecodedImage img;
                 if (!decodeImage(command.text, img)) {
                     PAE_LOGE("PAE_RENDER", "skin texture decode failed bytes=%zu", command.text.size());
@@ -957,8 +1003,8 @@ void RenderThread::processCommands() {
                 if (level < 0 || level > 2) break;
                 const QualityLevel quality = static_cast<QualityLevel>(level);
                 const int detailLevel = detailLevelForQuality(quality);
-                if (previewMode_ == 4 || previewMode_ == 5) {
-                    // Static / dynamic template: quality levels do not rebuild it.
+                if (previewMode_ == 4 || previewMode_ == 5 || previewMode_ == 6) {
+                    // Static / dynamic / Stage1 template: quality levels do not rebuild it.
                     qualityLevel_ = level;
                     PAE_LOGI("PAE_RENDER", "quality=%s human template (no rebuild)",
                              qualityName(quality));
@@ -1132,6 +1178,7 @@ bool RenderThread::ensureResources(std::string* error) {
     uniformPants_ = skinnedProgram_.uniform("uPantsColor");
     uniformSkinTex_ = skinnedProgram_.uniform("uSkinTex");
     uniformHasSkinTex_ = skinnedProgram_.uniform("uHasSkinTex");
+    uniformSkinRegionRough_ = skinnedProgram_.uniform("useSkinRegionRough_");
     uniformUvViewProj_ = uvProgram_.uniform("uViewProj");
     uniformUvModel_ = uvProgram_.uniform("uModel");
     uniformUvNormalMatrix_ = uvProgram_.uniform("uNormalMatrix");
@@ -1299,6 +1346,9 @@ bool RenderThread::activatePreviewGpuResources(int mode) {
         canonicalUvMesh_.release();
         templateMesh_.release();
         templateLines_.release();
+        stage1Mesh_.release();
+        stage1Lines_.release();
+        stage1EyeMesh_.release();
         return true;
     }
     if (mode == 4) {
@@ -1316,6 +1366,25 @@ bool RenderThread::activatePreviewGpuResources(int mode) {
         templateSkinnedLines_.release();
         return true;
     }
+    if (mode == 6) {
+        // F1/M2 (additive): Stage1 grey clay template. Same release pattern as
+        // mode 4; the Stage1 meshes are only ever active in mode 6.
+        if (!stage1Mesh_.valid()) return false;
+        avatarMesh_.release();
+        avatarLines_.release();
+        anatomyMesh_.release();
+        anatomyLines_.release();
+        p1aMesh_.release();
+        p1aLines_.release();
+        canonicalMesh_.release();
+        canonicalLines_.release();
+        canonicalUvMesh_.release();
+        templateMesh_.release();
+        templateLines_.release();
+        templateSkinnedMesh_.release();
+        templateSkinnedLines_.release();
+        return true;
+    }
     if (mode == 3) {
         if (!canonicalMesh_.valid() || !canonicalLines_.valid() || !canonicalUvMesh_.hasUv()) {
             return false;
@@ -1328,6 +1397,9 @@ bool RenderThread::activatePreviewGpuResources(int mode) {
         p1aLines_.release();
         templateMesh_.release();
         templateLines_.release();
+        stage1Mesh_.release();
+        stage1Lines_.release();
+        stage1EyeMesh_.release();
         return true;
     }
 
@@ -1378,6 +1450,9 @@ bool RenderThread::activatePreviewGpuResources(int mode) {
     templateLines_.release();
     templateSkinnedMesh_.release();
     templateSkinnedLines_.release();
+    stage1Mesh_.release();
+    stage1Lines_.release();
+    stage1EyeMesh_.release();
     if (mode == 0) {
         avatarMesh_ = std::move(nextMesh);
         avatarLines_ = std::move(nextLines);
@@ -1660,6 +1735,171 @@ bool RenderThread::ensureTemplateGeometry() {
              "human template ready: source=%s verts=%u tris=%u quads=%u degenerate=%u ground_offset=%.4f load_ms=%.0f sha256=%s",
              source, report.vertexCount, report.triangleCount, report.quadCount, report.degenerateTriangles,
              groundOffset, ms, assetSha.c_str());
+    return true;
+}
+
+// F1/M2 (additive): Stage1 East Asian Male 01 grey clay template (mode 6).
+// Same static path as the mode-4 template (loadTemplateBytes ->
+// buildStaticRenderMesh -> ground -> upload), but loaded from its own .paht
+// through the additive JNI entry. Renders under the identity bone palette
+// exactly like mode 4: no LegacyRigV1 / UBO[22] / 64B packing / JNI change.
+// The eye proxy lives in auxPositions; M2 draws the body topology (the eye
+// faces/UV come with the sidecar manifest and are wired in M4).
+bool RenderThread::ensureStage1Geometry() {
+    // F1/M3: Stage1 East Asian Male 01 pose-drivable template (mode 6). Same
+    // dynamic chain as mode 5 (buildDynamicHumanMesh: PAHT Top-4 weights ->
+    // frozen 22-bone BoneId; MotionRuntime pose drive), but the Stage1 asset
+    // carries REAL eye/socket geometry, so no procedural appearance pass is
+    // applied here (adding ellipsoid eyes would double them). Bind pose renders
+    // the grey clay exactly like the static view.
+    if (hasCachedStage1Skinned_) {
+        SkinnedGpuMesh nextMesh;
+        SkinnedGpuMesh nextLines;
+        if (!nextMesh.upload(cachedStage1SkinnedMesh_) ||
+            !nextLines.upload(buildAnatomyLineMesh(cachedStage1SkinnedMesh_))) {
+            stage1Status_ = "stage1=reupload-failed";
+            PAE_LOGE("PAE_RENDER", "stage1 re-upload failed gl_error=0x%x",
+                     static_cast<unsigned>(nextMesh.lastError()));
+            return false;
+        }
+        if (!nextMesh.uploadUv(cachedStage1SkinnedMesh_, 1)) {
+            PAE_LOGE("PAE_RENDER", "stage1 UV upload failed (skin atlas disabled)");
+        }
+        stage1Mesh_ = std::move(nextMesh);
+        stage1Lines_ = std::move(nextLines);
+        skeleton_ = cachedStage1Skeleton_;
+        joints_ = cachedStage1Joints_;
+        if (!motion_.initialize(skeleton_, joints_)) {
+            stage1Status_ = "stage1=motion-init-failed";
+            PAE_LOGE("PAE_RENDER", "stage1 MotionRuntime initialize failed");
+            return false;
+        }
+        stage1Status_ = "stage1=cached verts=" + std::to_string(cachedStage1SkinnedMesh_.vertices.size());
+        PAE_LOGI("PAE_RENDER", "geometry cache hit: stage1 dynamic template (%u tris)",
+                 static_cast<unsigned>(cachedStage1SkinnedMesh_.indices.size() / 3));
+        return true;
+    }
+
+    if (!hasStage1AssetBytes_) {
+        stage1Status_ = "stage1=no-source";
+        PAE_LOGE("PAE_RENDER", "stage1 template has no source: asset not loaded");
+        return false;
+    }
+
+    human_template::HumanTemplate t;
+    std::string error;
+    if (!human_template::loadTemplateBytes(stage1AssetBytes_, t, error)) {
+        stage1Status_ = std::string("stage1=rejected (") + error + ") source=asset";
+        PAE_LOGE("PAE_RENDER", "stage1 template rejected: %s source=asset", error.c_str());
+        return false;
+    }
+    human_template::DynamicHumanMesh dyn;
+    if (!human_template::buildDynamicHumanMesh(t, dyn, error)) {
+        stage1Status_ = "stage1=mesh-failed (" + error + ")";
+        PAE_LOGE("PAE_RENDER", "stage1 dynamic mesh failed: %s", error.c_str());
+        return false;
+    }
+
+    SkinnedGpuMesh nextMesh;
+    SkinnedGpuMesh nextLines;
+    if (!nextMesh.upload(dyn.mesh)) {
+        stage1Status_ = "stage1=upload-failed";
+        PAE_LOGE("PAE_RENDER", "stage1 mesh upload failed gl_error=0x%x",
+                 static_cast<unsigned>(nextMesh.lastError()));
+        return false;
+    }
+    // F1/M4: parallel UV buffer (MakeHuman layout) for skin-atlas sampling.
+    if (!nextMesh.uploadUv(dyn.mesh, 1)) {
+        PAE_LOGE("PAE_RENDER", "stage1 UV upload failed (skin atlas disabled)");
+    }
+
+    // F1/M4: build the two eyeballs from the sidecar (aux positions + quad
+    // faces + UVs). Each eye face is expanded to 4 independent vertices so
+    // face-corner UVs need no dedup; weights come from the aux extension.
+    if (hasStage1EyesBytes_ && !stage1EyesBuilt_) {
+        const uint8_t* p = reinterpret_cast<const uint8_t*>(stage1EyesBytes_.data());
+        auto rd32 = [&](uint32_t& v) { std::memcpy(&v, p, 4); p += 4; };
+        uint32_t magic = 0, version = 0, faceCount = 0, uvCount = 0;
+        rd32(magic); rd32(version); rd32(faceCount); rd32(uvCount);
+        if (magic == 0x45594553 && version == 1) {
+            const uint32_t* faces = reinterpret_cast<const uint32_t*>(p);
+            p += static_cast<size_t>(faceCount) * 16;
+            const float* uv = reinterpret_cast<const float*>(p);
+            p += static_cast<size_t>(uvCount) * 8;
+            const uint32_t* faceUv = reinterpret_cast<const uint32_t*>(p);
+            const size_t bodyCount = t.topology.pos.size();
+            const float groundOffset = dyn.groundOffset;
+            MeshData eyeMesh;
+            eyeMesh.vertices.reserve(static_cast<size_t>(faceCount) * 4);
+            eyeMesh.indices.reserve(static_cast<size_t>(faceCount) * 6);
+            for (uint32_t i = 0; i < faceCount; ++i) {
+                Vec3 pts[4];
+                uint32_t g[4];
+                for (int k = 0; k < 4; ++k) {
+                    g[k] = faces[i * 4 + k];
+                    const auto& a = t.auxPositions[g[k] - bodyCount];
+                    pts[k] = Vec3(static_cast<float>(a.x), static_cast<float>(a.y) + groundOffset,
+                                  static_cast<float>(a.z));
+                }
+                const Vec3 n = (pts[1] - pts[0]).cross(pts[2] - pts[0]).normalized();
+                for (int k = 0; k < 4; ++k) {
+                    Vertex v;
+                    v.position = pts[k];
+                    v.normal = n;
+                    v.uv = {uv[faceUv[i * 4 + k] * 2], uv[faceUv[i * 4 + k] * 2 + 1]};
+                    v.joints = U16Vec4(t.weights.bone[g[k]][0], t.weights.bone[g[k]][1], t.weights.bone[g[k]][2], t.weights.bone[g[k]][3]);
+                    v.weights = Vec4(t.weights.w[g[k]][0], t.weights.w[g[k]][1], t.weights.w[g[k]][2], t.weights.w[g[k]][3]);
+                    v.color = {1.0f, 1.0f, 1.0f, 1.0f};
+                    eyeMesh.vertices.push_back(v);
+                }
+                const uint32_t b = i * 4;
+                eyeMesh.indices.insert(eyeMesh.indices.end(), {b, b + 1, b + 2, b, b + 2, b + 3});
+            }
+            SubMesh sm;
+            sm.firstIndex = 0;
+            sm.indexCount = static_cast<uint32_t>(eyeMesh.indices.size());
+            sm.materialId = 3;  // specular eye white (no texture while license unverified)
+            eyeMesh.subMeshes.push_back(sm);
+            for (const Vertex& v : eyeMesh.vertices) eyeMesh.bounds.expand(v.position);
+            if (stage1EyeMesh_.upload(eyeMesh)) {
+                stage1EyeMesh_.uploadUv(eyeMesh, 1);
+                stage1EyesBuilt_ = true;
+                PAE_LOGI("PAE_RENDER", "stage1 eyes ready: faces=%u verts=%zu aux_eye_start=%zu",
+                         faceCount, eyeMesh.vertices.size(), bodyCount);
+            } else {
+                PAE_LOGE("PAE_RENDER", "stage1 eye mesh upload failed gl_error=0x%x",
+                         static_cast<unsigned>(stage1EyeMesh_.lastError()));
+            }
+        } else {
+            PAE_LOGE("PAE_RENDER", "stage1 eyes sidecar bad magic/version: %08x/%u", magic, version);
+        }
+    }
+    stage1Mesh_ = std::move(nextMesh);
+    stage1Lines_ = std::move(nextLines);
+    cachedStage1SkinnedMesh_ = dyn.mesh;
+    cachedStage1Skeleton_ = dyn.skeleton;
+    cachedStage1Joints_ = dyn.joints;
+    hasCachedStage1Skinned_ = true;
+    skeleton_ = dyn.skeleton;
+    joints_ = dyn.joints;
+    if (!motion_.initialize(skeleton_, joints_)) {
+        stage1Status_ = "stage1=motion-init-failed";
+        PAE_LOGE("PAE_RENDER", "stage1 MotionRuntime initialize failed");
+        return false;
+    }
+    stats_.setBufferBytes(static_cast<uint64_t>(
+        cachedStage1SkinnedMesh_.vertices.size() * 64 +
+        cachedStage1SkinnedMesh_.indices.size() * sizeof(uint32_t) +
+        BonePaletteUboData::kBytes));
+    stage1Status_ = "stage1=loaded source=asset verts=" +
+                    std::to_string(dyn.mesh.vertices.size()) +
+                    " mappedBones=" + std::to_string(dyn.mappedBones) +
+                    " weighted=" + std::to_string(dyn.weightedVertices);
+    const std::string assetSha = human_template::sha256Hex(human_template::serializeTemplate(t));
+    PAE_LOGI("PAE_RENDER",
+             "stage1 dynamic template ready: source=asset verts=%zu mappedBones=%d weighted=%ld tris=%u sha256=%s",
+             dyn.mesh.vertices.size(), dyn.mappedBones, dyn.weightedVertices,
+             static_cast<unsigned>(dyn.mesh.indices.size() / 3), assetSha.c_str());
     return true;
 }
 
@@ -2176,7 +2416,8 @@ void RenderThread::drawFrame() {
         std::chrono::steady_clock::now().time_since_epoch()).count();
     if (previewMode_ == 1 || previewMode_ == 4) {
         // SDF anatomy preview and the static human template both show raw
-        // bind-pose geometry: identity palette.
+        // bind-pose geometry: identity palette. (Mode 6, the Stage1 dynamic
+        // template, drives a real bone palette via updateBonePalette below.)
         for (uint16_t bone = 0; bone < BoneCount; ++bone) {
             paletteData_.writeBone(bone, Mat4{});
         }
@@ -2207,7 +2448,8 @@ void RenderThread::drawFrame() {
     // World-space reference grid. Drawn before the character so the avatar
     // occludes it, and in world space so the free camera reads the scene in
     // metres instead of against an empty backdrop.
-    if (previewMode_ == 0 || previewMode_ == 3 || previewMode_ == 4 || previewMode_ == 5) {
+    if (previewMode_ == 0 || previewMode_ == 3 || previewMode_ == 4 || previewMode_ == 5 ||
+        previewMode_ == 6) {
         const Mat4 identity = Mat4{};
         shadowProgram_.use();
         glUniformMatrix4fv(uniformShadowViewProj_, 1, GL_FALSE, viewProjection.m.data());
@@ -2368,6 +2610,7 @@ void RenderThread::drawFrame() {
             const bool hasUv = templateSkinnedMesh_.hasUv();
             const bool useSkinTex = hasSkinTexture_ && hasUv && debugView_ == 0;
             glUniform1f(uniformHasSkinTex_, useSkinTex ? 1.0f : 0.0f);
+            glUniform1f(uniformSkinRegionRough_, 1.0f); // F1/M4c: region roughness on for Stage1
             if (useSkinTex) {
                 glActiveTexture(GL_TEXTURE0);
                 glBindTexture(GL_TEXTURE_2D, skinTexture_);
@@ -2416,6 +2659,60 @@ void RenderThread::drawFrame() {
                 glUniformMatrix4fv(uniformLineModel_, 1, GL_FALSE, model.m.data());
                 glUniform4f(uniformLineColor_, 0.05f, 0.35f, 0.08f, 1.0f);
                 templateLines_.drawLines();
+                glDepthRangef(0.0f, 1.0f);
+            }
+        }
+    } else if (previewMode_ == 6) {
+        // F1/M3: Stage1 dynamic template. Skinned shader (the mesh carries
+        // Top-4 BoneId weights); grey-clay appearance colors; eyes render from
+        // the Stage1 geometry itself (no procedural ellipsoid overlay).
+        if (debugView_ == 2) {
+            anatomyNormalProg_.use();
+            glUniformMatrix4fv(uniformAnatomyNormalViewProj_, 1, GL_FALSE, viewProjection.m.data());
+            glUniformMatrix4fv(uniformAnatomyNormalModel_, 1, GL_FALSE, model.m.data());
+            glUniformMatrix3fv(uniformAnatomyNormalNormalMatrix_, 1, GL_FALSE, normalMatrix.m.data());
+            stage1Mesh_.draw();
+        } else {
+            skinnedProgram_.use();
+            glUniformMatrix4fv(uniformViewProj_, 1, GL_FALSE, viewProjection.m.data());
+            glUniformMatrix4fv(uniformModel_, 1, GL_FALSE, model.m.data());
+            glUniformMatrix3fv(uniformNormalMatrix_, 1, GL_FALSE, normalMatrix.m.data());
+            glUniform3f(uniformCameraPos_, cameraEye.x, cameraEye.y, cameraEye.z);
+            glUniform3f(uniformSkin_, appearance_[0].x, appearance_[0].y, appearance_[0].z);
+            glUniform3f(uniformHair_, appearance_[1].x, appearance_[1].y, appearance_[1].z);
+            glUniform3f(uniformCloth_, appearance_[2].x, appearance_[2].y, appearance_[2].z);
+            glUniform3f(uniformEye_, appearance_[3].x, appearance_[3].y, appearance_[3].z);
+            glUniform3f(uniformPants_, appearance_[4].x, appearance_[4].y, appearance_[4].z);
+            glUniform3f(skinnedProgram_.uniform("uLightDir"), 0.4f, 0.8f, 0.6f);
+            glUniform1f(skinnedProgram_.uniform("uAmbient"), 0.42f);
+            glUniform1f(skinnedProgram_.uniform("uToonSteps"), 3.0f);
+            glUniform1f(skinnedProgram_.uniform("uRim"), 0.12f);
+            const int dbg = (debugView_ >= 2 && debugView_ <= 6) ? debugView_ : 0;
+            glUniform1i(uniformDebugMode_, dbg);
+            // F1/M4: bind the CC0 MakeHuman skin atlas (same UV layout as the
+            // Stage1 body, whose face-corner UVs come from base.obj).
+            const bool hasUv = stage1Mesh_.hasUv();
+            const bool useSkinTex = hasSkinTexture_ && hasUv && debugView_ == 0;
+            glUniform1f(uniformHasSkinTex_, useSkinTex ? 1.0f : 0.0f);
+            if (useSkinTex) {
+                glActiveTexture(GL_TEXTURE0);
+                glBindTexture(GL_TEXTURE_2D, skinTexture_);
+                glUniform1i(uniformSkinTex_, 0);
+            }
+            if (hasUv) stage1Mesh_.drawUv();
+            else stage1Mesh_.draw();
+            // F1/M4: the two eyeballs (materialId 3 specular eye white).
+            if (stage1EyesBuilt_) {
+                glUniform3f(uniformEye_, 0.92f, 0.92f, 0.92f);
+                stage1EyeMesh_.drawUv();
+            }
+            if (debugView_ == 1) {
+                glDepthRangef(0.0f, 0.0f);
+                skinnedLineProgram_.use();
+                glUniformMatrix4fv(uniformLineViewProj_, 1, GL_FALSE, viewProjection.m.data());
+                glUniformMatrix4fv(uniformLineModel_, 1, GL_FALSE, model.m.data());
+                glUniform4f(uniformLineColor_, 0.05f, 0.35f, 0.08f, 1.0f);
+                stage1Lines_.drawLines();
                 glDepthRangef(0.0f, 1.0f);
             }
         }
@@ -2469,26 +2766,33 @@ void RenderThread::drawFrame() {
 
     egl_.swapBuffers();
     uint32_t frameDraws = previewMode_ == 2 ? 2u : 3u;
-    if (previewMode_ == 0 || previewMode_ == 3 || previewMode_ == 4 || previewMode_ == 5) frameDraws += 2;
+    if (previewMode_ == 0 || previewMode_ == 3 || previewMode_ == 4 || previewMode_ == 5 ||
+        previewMode_ == 6) frameDraws += 2;
     if ((previewMode_ == 0 && (debugView_ == 1 || debugView_ == 6)) ||
         (previewMode_ == 3 && debugView_ == 1) ||
         (previewMode_ == 2 && debugView_ == 1) ||
         (previewMode_ == 4 && debugView_ == 1) ||
         (previewMode_ == 5 && debugView_ == 1) ||
+        (previewMode_ == 6 && debugView_ == 1) ||
         (previewMode_ == 1 && (debugView_ == 1 || debugView_ == 3))) {
         ++frameDraws;
     }
-    const uint32_t frameTris = previewMode_ == 0
-        ? static_cast<uint32_t>(avatarMesh_.indexCount() / 3)
-        : (previewMode_ == 2
-            ? static_cast<uint32_t>(p1aMesh_.indexCount() / 3)
-            : (previewMode_ == 3
-                ? static_cast<uint32_t>(canonicalMesh_.indexCount() / 3)
-                : (previewMode_ == 4
-                    ? static_cast<uint32_t>(templateMesh_.indexCount() / 3)
-                    : (previewMode_ == 5
-                        ? static_cast<uint32_t>(templateSkinnedMesh_.indexCount() / 3)
-                        : static_cast<uint32_t>(anatomyMesh_.indexCount() / 3)))));
+uint32_t frameTris = 0;
+    if (previewMode_ == 0) {
+        frameTris = static_cast<uint32_t>(avatarMesh_.indexCount() / 3);
+    } else if (previewMode_ == 2) {
+        frameTris = static_cast<uint32_t>(p1aMesh_.indexCount() / 3);
+    } else if (previewMode_ == 3) {
+        frameTris = static_cast<uint32_t>(canonicalMesh_.indexCount() / 3);
+    } else if (previewMode_ == 4) {
+        frameTris = static_cast<uint32_t>(templateMesh_.indexCount() / 3);
+    } else if (previewMode_ == 5) {
+        frameTris = static_cast<uint32_t>(templateSkinnedMesh_.indexCount() / 3);
+    } else if (previewMode_ == 6) {
+        frameTris = static_cast<uint32_t>(stage1Mesh_.indexCount() / 3);
+    } else {
+        frameTris = static_cast<uint32_t>(anatomyMesh_.indexCount() / 3);
+    }
     stats_.endFrame(frameDraws, frameTris);
     if (stats_.frameCount() % 120 == 0) {
         PAE_LOGI("PAE_STATS", "%s", stats_.toString().c_str());

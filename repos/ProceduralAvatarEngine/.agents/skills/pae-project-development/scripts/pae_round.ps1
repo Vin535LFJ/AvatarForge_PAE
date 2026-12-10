@@ -40,7 +40,9 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Workspace = 'E:\AI-Tools\AvatarForge_PAE_Integrated\repos\ProceduralAvatarEngine',
+    # scripts/ -> pae-project-development/ -> skills/ -> .agents/ -> PAE root.
+    # Resolve from this script, not the caller's current directory or a machine-specific path.
+    [string]$Workspace = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..\..')),
     [string]$Assets = 'E:\AI-Tools\PAE-human-template-poc\assets\makehuman-a8bc2d54\makehuman-a8bc2d54ff0ac92e78ff71431b1023eda42bf482',
     [ValidateSet('baseline','build','test','boundary','recompress','verify-staged','commit','push','verify-remote','round')]
     [string]$Stage = 'baseline',
@@ -137,7 +139,7 @@ function Show-Baseline {
 function Invoke-Build {
     Write-Output '== BUILD =='
     if (-not (Test-Path -LiteralPath $BuildScript)) { throw "BLOCKED: build script missing: $BuildScript" }
-    $log = @(& $BuildScript *>&1 | ForEach-Object { "$_" })
+    $log = @(& $BuildScript -Assets $Assets *>&1 | ForEach-Object { "$_" })
     $code = $LASTEXITCODE
     $warn = @($log | Where-Object { $_ -match 'warning:' })
     $err  = @($log | Where-Object { $_ -match 'error:' })
@@ -231,11 +233,15 @@ function Test-StagedBytes {
     Write-Output '== VERIFY STAGED BYTES (check-attr aware) =='
     $staged = (Invoke-Git @('diff','--cached','--name-only')).Text
     if (-not $staged) { Write-Output '  nothing staged'; return }
+    # git diff returns repository-root-relative paths even when -C names a PAE subdirectory.
+    $rootResult = Invoke-Git @('rev-parse','--show-toplevel')
+    if ($rootResult.Code -ne 0) { throw 'BLOCKED: cannot resolve Git repository root for staged verification' }
+    $repoRoot = [string]($rootResult.Text | Select-Object -First 1)
     $bad = 0
     foreach ($rel in $staged) {
         $idx = (Invoke-Git @('rev-parse',":$rel")).Text
-        $attr = (Invoke-Git @('check-attr','text','--',$rel)).Text
-        $abs = Join-Path $Workspace ($rel -replace '/','\')
+        $abs = Join-Path $repoRoot ($rel -replace '/','\')
+        $attr = (Invoke-Git @('check-attr','text','--',$abs)).Text
         if ($attr -match 'text: unset') { $wt = (Invoke-Git @('hash-object','--no-filters',$abs)).Text }
         else { $wt = (Invoke-Git @('hash-object',$abs)).Text }
         if ($idx -ne $wt) { $bad++; Write-Output "  MISMATCH: $rel" }
@@ -253,9 +259,21 @@ function Invoke-Commit {
     $staged = (Invoke-Git @('diff','--cached','--name-only')).Text
     if (-not $staged) { throw 'BLOCKED: nothing staged; stage task-grouped paths first' }
     if ($AllowedPaths.Count -gt 0) {
+        # -AllowedPaths are Workspace-relative; staged names are Git-root-relative.
+        $prefixResult = Invoke-Git @('rev-parse','--show-prefix')
+        if ($prefixResult.Code -ne 0) { throw 'BLOCKED: cannot resolve Workspace prefix for whitelist verification' }
+        $prefix = ([string]($prefixResult.Text | Select-Object -First 1)) -replace '\\','/'
         foreach ($rel in $staged) {
+            $workspaceRel = $rel -replace '\\','/'
+            if ($prefix) {
+                if ($workspaceRel.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
+                    $workspaceRel = $workspaceRel.Substring($prefix.Length)
+                } else {
+                    $workspaceRel = ''
+                }
+            }
             $ok = $false
-            foreach ($p in $AllowedPaths) { if ($rel -like "$p*") { $ok = $true; break } }
+            foreach ($p in $AllowedPaths) { if ($workspaceRel -and $workspaceRel -like "$p*") { $ok = $true; break } }
             if (-not $ok) { throw "FAIL: staged path '$rel' outside -AllowedPaths whitelist" }
         }
         Write-Output "  whitelist: all $($staged.Count) staged path(s) within -AllowedPaths"

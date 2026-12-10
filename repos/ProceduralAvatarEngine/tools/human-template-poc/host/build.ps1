@@ -3,13 +3,20 @@
 # The tool lives in tools/human-template-poc and is NOT part of the Android build:
 # it reads three host evidence helpers from the engine checkout and modifies nothing.
 param(
-    [string]$PaeRepo = ''
+    [string]$PaeRepo = '',
+    [string]$Assets = ''
 )
 $ErrorActionPreference = 'Stop'
 $host_dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 # tools/human-template-poc/host -> repository root (three levels up).
 $repo_root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $host_dir))
 if (-not $PaeRepo) { $PaeRepo = $repo_root }
+# Match run_template_proof.ps1: assets stay outside git and default to <repo>/assets/.
+$commit = 'a8bc2d54ff0ac92e78ff71431b1023eda42bf482'
+if (-not $Assets) { $Assets = Join-Path $repo_root "assets\makehuman-a8bc2d54\makehuman-$commit" }
+if (-not (Test-Path -LiteralPath (Join-Path $Assets 'makehuman\data\3dobjs\base.obj'))) {
+    throw "pinned MakeHuman assets not found under '$Assets'; pass -Assets <extracted repo root>."
+}
 # build-host/ is git-ignored, the same place the engine keeps its own host build.
 $build = Join-Path $repo_root 'build-host\human-template-poc'
 if (-not (Test-Path -LiteralPath $PaeRepo\native\procedural\shape\ClayRenderer.h)) {
@@ -19,7 +26,8 @@ cmake -S $host_dir -B $build -G 'Unix Makefiles' `
     -DCMAKE_MAKE_PROGRAM=C:/cygwin64/bin/make.exe `
     -DCMAKE_CXX_COMPILER=C:/cygwin64/bin/c++.exe `
     -DCMAKE_BUILD_TYPE=Release `
-    "-DPAE_REPO=$PaeRepo"
+    "-DPAE_REPO=$PaeRepo" `
+    "-DPAE_HT_MAKEHUMAN_REPO=$Assets"
 if ($LASTEXITCODE -ne 0) { throw "cmake configure failed ($LASTEXITCODE)" }
 cmake --build $build -j 8
 if ($LASTEXITCODE -ne 0) { throw "cmake build failed ($LASTEXITCODE)" }

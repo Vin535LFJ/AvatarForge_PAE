@@ -6,7 +6,6 @@ a user sees in the front screenshot, in pixels, so proportions can be checked
 objectively (shoulder vs waist vs hip widths, head size, arm spread).
 """
 import sys
-sys.path.insert(0, "C:/Users/Giant/Desktop/GITCODE/Procedural Avatar Engine/tools")
 from png_probe import read_png
 
 
